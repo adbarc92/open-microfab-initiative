@@ -5,9 +5,8 @@ type: software
 authors:
   - family-names: "Barclay"
     given-names: "Alex"
-    affiliation: "OpenBarclay"
-repository-code: "https://github.com/OpenBarclay/open-microfab-initiative"
-url: "https://github.com/OpenBarclay/open-microfab-initiative"
+repository-code: "https://github.com/adbarc92/open-microfab-initiative"
+url: "https://github.com/adbarc92/open-microfab-initiative"
 license:
   - Apache-2.0
   - CERN-OHL-P-2.0

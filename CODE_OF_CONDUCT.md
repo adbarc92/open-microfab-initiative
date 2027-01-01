@@ -35,7 +35,7 @@ This Code of Conduct applies within all community spaces, and also applies when 
 
 ## Enforcement
 
-Instances of abusive, harassing, or otherwise unacceptable behavior may be reported to the project maintainers at `conduct@openbarclay.com`. All complaints will be reviewed and investigated promptly and fairly.
+Instances of abusive, harassing, or otherwise unacceptable behavior may be reported privately to the repository maintainer (`@adbarc92`) via GitHub. All complaints will be reviewed and investigated promptly and fairly.
 
 ## Attribution
 

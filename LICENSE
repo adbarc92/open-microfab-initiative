@@ -13,6 +13,6 @@ Verbatim canonical license texts are bundled in `LICENSES/`:
 - [LICENSES/CERN-OHL-P-2.0.txt](LICENSES/CERN-OHL-P-2.0.txt) — https://spdx.org/licenses/CERN-OHL-P-2.0.html
 - [LICENSES/CC-BY-4.0.txt](LICENSES/CC-BY-4.0.txt) — https://creativecommons.org/licenses/by/4.0/legalcode
 
-Copyright (c) 2027 OpenBarclay / Open Microfab Initiative Contributors.
+Copyright (c) 2027 Alex Barclay / Open Microfab Initiative Contributors.
 
 Unless explicitly stated otherwise in an individual file header, contributions submitted to this repository are licensed under the license corresponding to the file path above. Any auxiliary configuration files not listed above default to `Apache-2.0`.
