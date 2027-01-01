@@ -1,0 +1,33 @@
+[project]
+name = "open-microfab"
+version = "0.1.0"
+description = "Open-source computational lithography, defect-tolerant probe-and-reroute EDA, oxide-TFT metrology, and chiplet-first personal foundry tools."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=2.0.0",
+    "scipy>=1.14.0",
+    "networkx>=3.3",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.0",
+    "ruff>=0.8.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = [
+    "src/litho_warp",
+    "src/defect_router",
+    "src/oxide_metrology",
+    "src/chiplet_foundry",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
