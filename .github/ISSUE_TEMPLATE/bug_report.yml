@@ -1,0 +1,37 @@
+name: Bug Report
+description: Report a numerical, EDA, CAD, GDSII, or CLI bug (not for unpatched safety-interlock vulnerabilities).
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: package
+    attributes:
+      label: Affected Package / Area
+      options:
+        - litho_warp
+        - defect_router
+        - oxide_metrology
+        - chiplet_foundry
+        - open_microfab_cli
+        - blueprints / resources
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Description & Physical/Expected Behavior
+      placeholder: Describe what happened and what the expected physical or mathematical result is.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal Deterministic Reproduction
+      render: python
+      placeholder: Paste a small seeded script or pytest snippet that reproduces the bug.
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      placeholder: "OS, Python version, uv version, commit SHA"

@@ -166,9 +166,11 @@ def build_pre_hardware_bundle(output_dir: str | Path) -> dict[str, Any]:
         raise RuntimeError(f"Adaptive adder GDS missing required layers: got {adder_layers}")
 
     adaptive_geo = export_adaptive_polygons(routed, pitch_um=20.0)
-    (out / "adder4_adaptive_routed.svg").write_text(adaptive_geo["svg"], encoding="utf-8")
-    (out / "nextpnr_blackout.py").write_text(export_nextpnr_preplace(dmap), encoding="utf-8")
-    (out / "openroad_blockages.tcl").write_text(export_openroad_blockages(dmap, pitch_um=20.0), encoding="utf-8")
+    (out / "adder4_adaptive_routed.svg").write_text(adaptive_geo["svg"], encoding="utf-8", newline="\n")
+    (out / "nextpnr_blackout.py").write_text(export_nextpnr_preplace(dmap), encoding="utf-8", newline="\n")
+    (out / "openroad_blockages.tcl").write_text(
+        export_openroad_blockages(dmap, pitch_um=20.0), encoding="utf-8", newline="\n"
+    )
 
     # 3. Multi-tile warped exposure job matched to the exact modeled stepper pixel pitch (0.54 um/px)
     stepper_pixel_um = 0.54
@@ -193,7 +195,9 @@ def build_pre_hardware_bundle(output_dir: str | Path) -> dict[str, Any]:
         "non_empty_frames": len(stepper_job["exposure_frames"]),
         "exposure_frames": stepper_job["exposure_frames"],
     }
-    (out / "stepper_exposure_job.json").write_text(json.dumps(job_manifest, indent=2), encoding="utf-8")
+    (out / "stepper_exposure_job.json").write_text(
+        json.dumps(job_manifest, indent=2) + "\n", encoding="utf-8", newline="\n"
+    )
 
     # Verify closed-loop alignment and physical frame exposure on the matching MockStepperHardware
     hal = MockStepperHardware(field_w_px=1920, field_h_px=1080, pixel_um=stepper_pixel_um, scale_error=(1.04, 0.97))
@@ -242,10 +246,12 @@ def build_pre_hardware_bundle(output_dir: str | Path) -> dict[str, Any]:
     (out / "igzo_gen1.cir").write_text(
         generate_ngspice_model(n_params, model_name="IGZO_GEN1", polarity="n"),
         encoding="utf-8",
+        newline="\n",
     )
     (out / "tese_gen1.cir").write_text(
         generate_ngspice_model(p_params, model_name="TESE_GEN1", polarity="p"),
         encoding="utf-8",
+        newline="\n",
     )
     vtc = simulate_cmos_inverter_vtc(n_params, p_params, vdd=3.0)
     ring = simulate_ring_oscillator(n_params, p_params, n_stages=11, vdd=3.0, c_load_f=2e-12, t_stop_s=400e-6)
@@ -272,29 +278,31 @@ def build_pre_hardware_bundle(output_dir: str | Path) -> dict[str, Any]:
     (out / "xy_flexure_mount.scad").write_text(
         generate_flexure_mount_scad(travel_um=15.0, plate_thickness_mm=10.0),
         encoding="utf-8",
+        newline="\n",
     )
     (out / "microfluidic_coldplate_200w.scad").write_text(
         generate_coldplate_scad(n_dies=4, die_side_mm=10.0, n_channels_per_die=24),
         encoding="utf-8",
+        newline="\n",
     )
     bom_files = export_all_boms_csv(out / "boms")
     bom_totals = _bom_totals(bom_files)
 
     report: dict[str, Any] = {
         "schema": "open-microfab/pre-hardware-readiness/v1",
-        "output_dir": str(out),
+        "output_dir": out.as_posix(),
         "artifacts": {
-            "gen1_coupon_gds": str(coupon_path),
-            "adder4_routed_gds": str(adder_gds_path),
-            "adder4_routed_svg": str(out / "adder4_adaptive_routed.svg"),
-            "nextpnr_blackout_py": str(out / "nextpnr_blackout.py"),
-            "openroad_blockages_tcl": str(out / "openroad_blockages.tcl"),
-            "stepper_exposure_job_json": str(out / "stepper_exposure_job.json"),
-            "igzo_spice_cir": str(out / "igzo_gen1.cir"),
-            "tese_spice_cir": str(out / "tese_gen1.cir"),
-            "xy_flexure_scad": str(out / "xy_flexure_mount.scad"),
-            "coldplate_200w_scad": str(out / "microfluidic_coldplate_200w.scad"),
-            "boms": bom_files,
+            "gen1_coupon_gds": coupon_path.as_posix(),
+            "adder4_routed_gds": adder_gds_path.as_posix(),
+            "adder4_routed_svg": (out / "adder4_adaptive_routed.svg").as_posix(),
+            "nextpnr_blackout_py": (out / "nextpnr_blackout.py").as_posix(),
+            "openroad_blockages_tcl": (out / "openroad_blockages.tcl").as_posix(),
+            "stepper_exposure_job_json": (out / "stepper_exposure_job.json").as_posix(),
+            "igzo_spice_cir": (out / "igzo_gen1.cir").as_posix(),
+            "tese_spice_cir": (out / "tese_gen1.cir").as_posix(),
+            "xy_flexure_scad": (out / "xy_flexure_mount.scad").as_posix(),
+            "coldplate_200w_scad": (out / "microfluidic_coldplate_200w.scad").as_posix(),
+            "boms": [Path(p).as_posix() for p in bom_files],
         },
         "lithography": {
             "overlay_p9973_nm": round(overlay["p9973_radial_nm"], 2),
@@ -360,7 +368,7 @@ def build_pre_hardware_bundle(output_dir: str | Path) -> dict[str, Any]:
     report["signoff_passed"] = ok
     report["signoff_failures"] = failures
     tmp_report = out / ".pre_hardware_readiness_report.json.tmp"
-    tmp_report.write_text(json.dumps(report, indent=2), encoding="utf-8")
+    tmp_report.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8", newline="\n")
     tmp_report.replace(report_path)
     return report
 

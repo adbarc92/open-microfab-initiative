@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security & Safety-Interlock Vulnerability Report
+    url: https://github.com/OpenBarclay/open-microfab-initiative/security/advisories/new
+    about: Privately report chemical DRC, hardware interlock, or security defects (do not open public issues).
+  - name: Laboratory & Chemical Safety Policy
+    url: https://github.com/OpenBarclay/open-microfab-initiative/blob/main/SAFETY.md
+    about: Review EHS, UV enclosure, Tellurium PEL, and HF/silane/TMA exclusion rules before lab work.

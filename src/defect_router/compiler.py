@@ -87,7 +87,7 @@ def route_around_defects(netlist: dict, defect_map: dict) -> dict:
         segments, vias = to_metal(trees[name])
         members = [
             {"gate": g, "pin": p, "y": y, "x": x}
-            for (g, p), (_, y, x) in zip(pins[name], tiles[name])
+            for (g, p), (_, y, x) in zip(pins[name], tiles[name], strict=True)
         ]
         nets.append({"name": name, "pins": members, "segments": segments, "vias": vias})
     return {

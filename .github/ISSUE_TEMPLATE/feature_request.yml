@@ -1,0 +1,30 @@
+name: Feature / Research Proposal
+description: Propose a new EDA capability, physics model, hardware adapter, or process improvement.
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: track
+    attributes:
+      label: Contribution Track
+      options:
+        - Computational Lithography / Stepper
+        - Defect-Tolerant EDA / Synthesis
+        - Thin-Film Metrology / Compact Models
+        - HF-Free Oxide PDK / Process Traveler
+        - Chiplet Interposer / Cooling / Procurement
+    validations:
+      required: true
+  - type: textarea
+    id: motivation
+    attributes:
+      label: Motivation & Physics / Engineering Basis
+      placeholder: Link relevant papers, DOIs, or existing open-source tools and explain the concrete gap closed.
+    validations:
+      required: true
+  - type: textarea
+    id: verification
+    attributes:
+      label: Proposed Acceptance Criteria
+      placeholder: How will numerical accuracy, DRC/LVS, or safety compliance be verified in pytest?
+    validations:
+      required: true

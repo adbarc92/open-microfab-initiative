@@ -1,0 +1,38 @@
+name: Hardware / Wet-Bench Replication Report
+description: Share real lab measurements (overlay, ellipsometry, TFT I-V, cooler R_theta, or BOM pricing updates).
+labels: ["hardware-replication"]
+body:
+  - type: dropdown
+    id: subsystem
+    attributes:
+      label: Subsystem Tested
+      options:
+        - Tier 1 Desk (SMU / ITO TFT / Tiny Tapeout SKY130)
+        - Pillar 1 Sub-500 nm Stepper Upgrade (Flexure / OPU / Moire)
+        - Gen 1 Anodic Al2O3 / IGZO / TeSe Oxide CMOS
+        - 200 W Copper/MSLA Microfluidic Cold Plate
+        - SAP Copper RDL / BoW-Lite Interposer
+        - BDMADA-Al Desktop ALD
+    validations:
+      required: true
+  - type: textarea
+    id: setup
+    attributes:
+      label: Hardware Setup & Process Conditions
+      placeholder: Equipment models, substrates, process temperatures, exposure doses, and deviations from the blueprint.
+    validations:
+      required: true
+  - type: textarea
+    id: measurements
+    attributes:
+      label: Measured Results vs. Simulation
+      placeholder: "e.g., measured overlay p99.73 (nm), ellipsometry thickness (nm), TFT mobility/Vth/SS, cooler dP (kPa) & R_theta (K/W)."
+    validations:
+      required: true
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Safety Verification
+      options:
+        - label: Confirmed work followed local EHS rules and SAFETY.md (no HF, silane, pyrophoric TMA, or unenclosed UV).
+          required: true

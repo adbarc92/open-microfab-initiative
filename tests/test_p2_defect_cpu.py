@@ -32,7 +32,7 @@ def test_nand2_4bit_ripple_adder_routed_on_defective_wafer_computes_correctly(tm
         vectors.append(vec)
 
     outputs = simulate_extracted_netlist(adder, routed, dmap, vectors)
-    for (a, b, cin), out in zip(test_cases, outputs):
+    for (a, b, cin), out in zip(test_cases, outputs, strict=True):
         got = sum((out[f"s{bit}"] << bit) for bit in range(4)) + (out["cout"] << 4)
         assert got == a + b + cin, f"{a}+{b}+{cin}: expected {a + b + cin}, got {got}"
 
