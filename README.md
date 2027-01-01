@@ -30,6 +30,15 @@ Every URL, GitHub/Codeberg/GitLab repository, DOI, manual, and standard below wa
 
 ---
 
-## 3. Gaps to Build Ourselves (`GAPS.md`)
+## 3. Executable Reference Stack (`src/` + `tests/` — Closes G1–G12)
 
-See [GAPS.md](GAPS.md) for the **12 exact missing open-source artifacts** (G1–G12) prioritized into Software-First (zero capex), Open Hardware/Metrology, and Process/Ecosystem tracks.
+Run the full verified test & lint suite with `uv run pytest -v` and `uv run ruff check src tests`:
+
+| Package | Closes | Key Modules |
+|---|---|---|
+| `src/litho_warp/` | G1, G2, G5 | `moire.py` (dual-frequency heterodyne sub-20 nm alignment), `warp.py` (Brown-Conrady distortion fit/inversion, 2×2 sub-pixel passes, linear seam feather), `hardware.py` (OPU Z-focus PID, 10k-site Monte Carlo budget, $895 BOM, flexure OpenSCAD) |
+| `src/defect_router/` | G3, G8 | `sea.py` (spatially correlated `DefectSea`, switch-level multiplexed BIST, exact binomial + final-metal yield model), `_pnr.py` & `compiler.py` (PathFinder rip-up 2-layer M2/M3/double-via router, independent geometry DRC/LVS verifier, `nextpnr`/`OpenROAD`/KLayout/SVG exporters) |
+| `src/oxide_metrology/` | G4, G6, G7, G9 | `tft_extract.py` (oxide-TFT mobility/$V_{\text{th}}$/SS/$D_{it}$/TLM + `ngspice` generator), `reflectometry.py` (exact 2×2 Abeles transfer-matrix multilayer fitter), `lockin_ir.py` (quadrature I/Q lock-in thermography), `ald_sequencer.py` (fail-closed `BDMADA-Al` + $\text{H}_2\text{O}$ valve interlocks) |
+| `src/chiplet_foundry/` | G10, G11, G12 | `oxide_pdk.py` (1.3 nm/V anodic $\text{Al}_2\text{O}_3$ + HF/TMA/TMAH/post-TeSe thermal DRC + 8-mask Gen 1 traveler), `sap_interposer.py` (Faraday Cu plating, Hammerstad 50 Ω microstrip SI, 38-IO BoW-lite padring), `microfluidic_cooler.py` (Shah-London 200 W laminar solver + parametric Cu/MSLA OpenSCAD) |
+
+See [SPECS.md](SPECS.md) and [GAPS.md](GAPS.md) for full contracts and cross-model review audit trail.

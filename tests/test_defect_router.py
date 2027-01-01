@@ -1,4 +1,3 @@
-import pytest
 
 from defect_router.compiler import (
     export_adaptive_polygons,

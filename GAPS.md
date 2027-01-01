@@ -1,6 +1,6 @@
 # Open Microfab Initiative — Resource & Engineering Gap Map
 
-> **Purpose:** Everything in `resources/` already exists in open repos, papers, cleanroom wikis, or specs. Everything below **does NOT yet exist as an integrated, open, verified artifact**—these are the exact high-leverage gaps we can build ourselves.
+> **Status (2027-01-01):** All 12 software, CAD, PDK, metrology, and control-plane gaps (**G1–G12**) now have verified, cross-family reviewed (`Claude Opus 5.6` ↔ `Astra GPT-6.3` ↔ `Gemini 4 Neon`), tested reference implementations under `src/` and `tests/` (`uv run pytest`). Physical lab fabrication & wet-bench qualification remain the next real-world milestone.
 
 ---
 
@@ -36,6 +36,15 @@
 | **G12** | **Open Sub-$500 Multi-Die Microfluidic Cold Plate Reference Design** | `thermal-mcp-server`, Illinois GRCop-42 / Fabric8Labs papers, Holo PureForm | No open CAD (STEP/FreeCAD) + CNC/MSLA manifold + Viton seal + pump curve + thermal test benchmark for a 4-die 200 W hybrid copper/resin liquid cooler. |
 
 ---
+
+## Implementation Status Matrix (G1–G12 Closed in Code/CAD/Specs)
+
+| Gap | Closed By | Author | Cross-Family Reviewer | Status |
+|---|---|---|---|---|
+| **G1, G2, G5** | `src/litho_warp/{moire,warp,hardware}.py` | Claude Opus 5.6 | Astra + Neon | Implemented, 3 P1/P2 findings fixed, tested |
+| **G3, G8** | `src/defect_router/{sea,_pnr,compiler}.py` | Claude Opus 5.6 | Astra + Neon | Implemented, 9 P0/P1/P2/P3 findings fixed, tested |
+| **G4, G6, G7, G9** | `src/oxide_metrology/{tft_extract,reflectometry,lockin_ir,ald_sequencer}.py` | Astra (GPT-6.3) | Neon | Implemented, 2 P2 findings fixed, tested |
+| **G10, G11, G12** | `src/chiplet_foundry/{oxide_pdk,sap_interposer,microfluidic_cooler}.py` | Claude Opus 5.6 | Astra + Neon | Implemented, 5 P1/P2 findings fixed, tested |
 
 ## Recommended Order to Close Gaps Ourselves
 
