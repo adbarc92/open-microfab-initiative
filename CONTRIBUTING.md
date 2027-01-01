@@ -11,7 +11,7 @@ You do **not** need a cleanroom to contribute. Almost every module in `src/` run
 We use [`uv`](https://docs.astral.sh/uv/) for deterministic Python environments (`pyproject.toml` + `uv.lock`, Python `>=3.11`):
 
 ```bash
-git clone https://github.com/OpenBarclay/open-microfab-initiative.git
+git clone https://github.com/adbarc92/open-microfab-initiative.git
 cd open-microfab-initiative
 uv sync --dev
 

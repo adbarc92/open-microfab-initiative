@@ -2,7 +2,7 @@
 
 ## Scope
 
-This policy covers security vulnerabilities and **safety-interlock defects** in `OpenBarclay/open-microfab-initiative`, with highest priority on:
+This policy covers security vulnerabilities and **safety-interlock defects** in `adbarc92/open-microfab-initiative`, with highest priority on:
 
 1. **Chemical / Process Safety DRC Bypasses:** Any input that bypasses HF, BOE, TMA, silane, phosphine, TMAH, or post-TeSe thermal-budget enforcement in `src/chiplet_foundry/oxide_pdk.py`.
 2. **Hardware Interlock Bypasses:** Any state transition that permits simultaneous precursor + oxidizer dosing in `src/oxide_metrology/ald_sequencer.py`, out-of-envelope SMU commands in `src/oxide_metrology/instrument_hal.py`, or UV shutter exposure while unaligned / enclosure-open in `src/litho_warp/stepper_hal.py`.
@@ -13,8 +13,7 @@ This policy covers security vulnerabilities and **safety-interlock defects** in 
 **Do not open a public GitHub issue for unpatched safety-interlock or security vulnerabilities.**
 
 Instead, please report privately via:
-- **GitHub Security Advisories:** `https://github.com/OpenBarclay/open-microfab-initiative/security/advisories/new`
-- **Email:** `security@openbarclay.com`
+- **GitHub Security Advisories:** `https://github.com/adbarc92/open-microfab-initiative/security/advisories/new`
 
 Include a minimal reproduction script or failing unit test, affected file/line numbers, and impact assessment.
 

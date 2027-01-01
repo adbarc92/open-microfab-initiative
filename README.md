@@ -1,15 +1,15 @@
 # Open Microfab Initiative
 
-[![CI](https://github.com/OpenBarclay/open-microfab-initiative/actions/workflows/ci.yml/badge.svg)](https://github.com/OpenBarclay/open-microfab-initiative/actions/workflows/ci.yml)
-[![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://github.com/OpenBarclay/open-microfab-initiative/blob/main/pyproject.toml)
-[![Code License: Apache-2.0](https://img.shields.io/badge/code-Apache--2.0-green.svg)](https://github.com/OpenBarclay/open-microfab-initiative/blob/main/LICENSES/Apache-2.0.txt)
-[![Hardware License: CERN-OHL-P-2.0](https://img.shields.io/badge/hardware-CERN--OHL--P--2.0-orange.svg)](https://github.com/OpenBarclay/open-microfab-initiative/blob/main/LICENSES/CERN-OHL-P-2.0.txt)
-[![Docs License: CC-BY-4.0](https://img.shields.io/badge/docs-CC--BY--4.0-lightgrey.svg)](https://github.com/OpenBarclay/open-microfab-initiative/blob/main/LICENSES/CC-BY-4.0.txt)
+[![CI](https://github.com/adbarc92/open-microfab-initiative/actions/workflows/ci.yml/badge.svg)](https://github.com/adbarc92/open-microfab-initiative/actions/workflows/ci.yml)
+[![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://github.com/adbarc92/open-microfab-initiative/blob/main/pyproject.toml)
+[![Code License: Apache-2.0](https://img.shields.io/badge/code-Apache--2.0-green.svg)](https://github.com/adbarc92/open-microfab-initiative/blob/main/LICENSES/Apache-2.0.txt)
+[![Hardware License: CERN-OHL-P-2.0](https://img.shields.io/badge/hardware-CERN--OHL--P--2.0-orange.svg)](https://github.com/adbarc92/open-microfab-initiative/blob/main/LICENSES/CERN-OHL-P-2.0.txt)
+[![Docs License: CC-BY-4.0](https://img.shields.io/badge/docs-CC--BY--4.0-lightgrey.svg)](https://github.com/adbarc92/open-microfab-initiative/blob/main/LICENSES/CC-BY-4.0.txt)
 
 An open-source **computational lithography, defect-tolerant EDA, thin-film metrology, HF-free oxide-CMOS PDK, and chiplet-first personal foundry** stack for decentralized, low-cost chip fabrication.
 
 > [!CAUTION]
-> **Read [SAFETY.md](https://github.com/OpenBarclay/open-microfab-initiative/blob/main/SAFETY.md) before ordering hardware or running wet-bench processes.**
+> **Read [SAFETY.md](https://github.com/adbarc92/open-microfab-initiative/blob/main/SAFETY.md) before ordering hardware or running wet-bench processes.**
 > This process architecture eliminates hydrofluoric acid (HF), pyrophoric TMA, silane, and TMAH by design — enforced in code — but physical builds still involve Class 3B/4 UV light, vacuum/RF sputtering, high-voltage SMUs, and Tellurium/Selenium targets (`0.1 mg/m³` OSHA PEL).
 
 ---
@@ -42,7 +42,7 @@ flowchart LR
 Requires Python `>=3.11` and [`uv`](https://docs.astral.sh/uv/) (pure Python + NumPy + SciPy + NetworkX — zero proprietary EDA tools):
 
 ```bash
-git clone https://github.com/OpenBarclay/open-microfab-initiative.git
+git clone https://github.com/adbarc92/open-microfab-initiative.git
 cd open-microfab-initiative
 uv sync --dev
 
@@ -65,15 +65,15 @@ uv run open-microfab build-all --out artifacts
 | Tier | Target Capex | Scope | Blueprint & Verified BOM |
 |---|---|---|---|
 | **Tier 0 — Software / EDA** | **\$0** | Full computational litho, OPC, defect-tolerant ALU routing, CMOS ODE sim, ellipsometry, BoW-lite SI, CAD generation | This repo (`uv run open-microfab build-all`) |
-| **Tier 1 — Desk Validation** | **\$2,598** | Tiny Tapeout SKY130 silicon + ULX3S FPGA + Rigol DHO804 + Glasgow + Ossila ITO TFT substrates | [Lab Blueprint](https://github.com/OpenBarclay/open-microfab-initiative/blob/main/blueprints/01-tier1-tier2-hardware-lab-blueprint.md) · [tier1_desk_bom.csv](https://github.com/OpenBarclay/open-microfab-initiative/blob/main/artifacts/boms/tier1_desk_bom.csv) |
-| **Tier 2 — Personal Microfab** | **\$25k lean / \$35k complete** | Hacker Fab V2.1 + \$895 sub-500 nm upgrade + surplus turbo/RF magnetron + IGZO/TeSe + Keithley 2400 + fume hood | [Lab Blueprint](https://github.com/OpenBarclay/open-microfab-initiative/blob/main/blueprints/01-tier1-tier2-hardware-lab-blueprint.md) · [tier2_complete_surplus_bom.csv](https://github.com/OpenBarclay/open-microfab-initiative/blob/main/artifacts/boms/tier2_complete_surplus_bom.csv) |
-| **Tier 3 — Co-op "Foundry One"** | **\$60,000** | Shared SAP Cu RDL plating + used K&S 4524AD wire bonder + polyimide/reflow + 200 W microfluidic testbench | [Chiplet Blueprint](https://github.com/OpenBarclay/open-microfab-initiative/blob/main/blueprints/03-chiplet-first-personal-foundry-blueprint.md) · [coop_foundry_one_bom.csv](https://github.com/OpenBarclay/open-microfab-initiative/blob/main/artifacts/boms/coop_foundry_one_bom.csv) |
+| **Tier 1 — Desk Validation** | **\$2,598** | Tiny Tapeout SKY130 silicon + ULX3S FPGA + Rigol DHO804 + Glasgow + Ossila ITO TFT substrates | [Lab Blueprint](https://github.com/adbarc92/open-microfab-initiative/blob/main/blueprints/01-tier1-tier2-hardware-lab-blueprint.md) · [tier1_desk_bom.csv](https://github.com/adbarc92/open-microfab-initiative/blob/main/artifacts/boms/tier1_desk_bom.csv) |
+| **Tier 2 — Personal Microfab** | **\$25k lean / \$35k complete** | Hacker Fab V2.1 + \$895 sub-500 nm upgrade + surplus turbo/RF magnetron + IGZO/TeSe + Keithley 2400 + fume hood | [Lab Blueprint](https://github.com/adbarc92/open-microfab-initiative/blob/main/blueprints/01-tier1-tier2-hardware-lab-blueprint.md) · [tier2_complete_surplus_bom.csv](https://github.com/adbarc92/open-microfab-initiative/blob/main/artifacts/boms/tier2_complete_surplus_bom.csv) |
+| **Tier 3 — Co-op "Foundry One"** | **\$60,000** | Shared SAP Cu RDL plating + used K&S 4524AD wire bonder + polyimide/reflow + 200 W microfluidic testbench | [Chiplet Blueprint](https://github.com/adbarc92/open-microfab-initiative/blob/main/blueprints/03-chiplet-first-personal-foundry-blueprint.md) · [coop_foundry_one_bom.csv](https://github.com/adbarc92/open-microfab-initiative/blob/main/artifacts/boms/coop_foundry_one_bom.csv) |
 
-All four strategy and engineering dossiers live in [`blueprints/`](https://github.com/OpenBarclay/open-microfab-initiative/tree/main/blueprints):
-- [00-master-strategy-and-3-tiers.md](https://github.com/OpenBarclay/open-microfab-initiative/blob/main/blueprints/00-master-strategy-and-3-tiers.md) — 5-pathway physics scorecard & sub-\$50k heterogeneous microfoundry strategy.
-- [01-tier1-tier2-hardware-lab-blueprint.md](https://github.com/OpenBarclay/open-microfab-initiative/blob/main/blueprints/01-tier1-tier2-hardware-lab-blueprint.md) — Part-number BOMs, 12×16 ft 4-zone floorplan, electrical/EHS spec, 90-day commissioning gates.
-- [02-open-source-breakthroughs-rd-dossier.md](https://github.com/OpenBarclay/open-microfab-initiative/blob/main/blueprints/02-open-source-breakthroughs-rd-dossier.md) — \$895 sub-500 nm stepper upgrade, probe-and-reroute yield proofs, unified HF-free oxide CMOS traveler.
-- [03-chiplet-first-personal-foundry-blueprint.md](https://github.com/OpenBarclay/open-microfab-initiative/blob/main/blueprints/03-chiplet-first-personal-foundry-blueprint.md) — Bare-die sourcing, BoW 2.0 vs. UCIe/AIB, SAP Cu RDL 50 Ω SI/PI math, \$475 200 W cooler, co-op build plan.
+All four strategy and engineering dossiers live in [`blueprints/`](https://github.com/adbarc92/open-microfab-initiative/tree/main/blueprints):
+- [00-master-strategy-and-3-tiers.md](https://github.com/adbarc92/open-microfab-initiative/blob/main/blueprints/00-master-strategy-and-3-tiers.md) — 5-pathway physics scorecard & sub-\$50k heterogeneous microfoundry strategy.
+- [01-tier1-tier2-hardware-lab-blueprint.md](https://github.com/adbarc92/open-microfab-initiative/blob/main/blueprints/01-tier1-tier2-hardware-lab-blueprint.md) — Part-number BOMs, 12×16 ft 4-zone floorplan, electrical/EHS spec, 90-day commissioning gates.
+- [02-open-source-breakthroughs-rd-dossier.md](https://github.com/adbarc92/open-microfab-initiative/blob/main/blueprints/02-open-source-breakthroughs-rd-dossier.md) — \$895 sub-500 nm stepper upgrade, probe-and-reroute yield proofs, unified HF-free oxide CMOS traveler.
+- [03-chiplet-first-personal-foundry-blueprint.md](https://github.com/adbarc92/open-microfab-initiative/blob/main/blueprints/03-chiplet-first-personal-foundry-blueprint.md) — Bare-die sourcing, BoW 2.0 vs. UCIe/AIB, SAP Cu RDL 50 Ω SI/PI math, \$475 200 W cooler, co-op build plan.
 
 ---
 
@@ -83,12 +83,12 @@ All four strategy and engineering dossiers live in [`blueprints/`](https://githu
 
 | File | Coverage |
 |---|---|
-| [01-lithography-optics-alignment-stages.md](https://github.com/OpenBarclay/open-microfab-initiative/blob/main/resources/01-lithography-optics-alignment-stages.md) | CMU Hacker Fab, `openMLA`, DLP471TP/DLPC1438, Moiré & Fourier alignment, lens warp, OPU autofocus, OpenFlexure stages |
-| [02-hf-free-cmos-dielectrics-deposition.md](https://github.com/OpenBarclay/open-microfab-initiative/blob/main/resources/02-hf-free-cmos-dielectrics-deposition.md) | Citric-acid anodized $\text{Al}_2\text{O}_3$/$\text{Ta}_2\text{O}_5$, `BDMADA-Al` non-pyrophoric ALD, IGZO + Te/TeSe CMOS, Al-safe developers, DIY PVD/sputter |
-| [03-chiplets-rdl-packaging-cooling.md](https://github.com/OpenBarclay/open-microfab-initiative/blob/main/resources/03-chiplets-rdl-packaging-cooling.md) | SKY130, Tiny Tapeout, IHP SG13G2, WLCSP app notes, BoW 2.0 / UCIe / AIB, SAP Cu RDL, wire bonders, microfluidic cooling |
-| [04-open-eda-tft-pdks-defect-compilers.md](https://github.com/OpenBarclay/open-microfab-initiative/blob/main/resources/04-open-eda-tft-pdks-defect-compilers.md) | OpenROAD, OpenLane 2, Yosys, `nextpnr`, KLayout `pya`, `ngspice`/OpenVAF, IGZO PDKs, `PyTFT`, fault-aware P&R, `OpenILT` |
-| [05-metrology-probing-smu-inspection.md](https://github.com/OpenBarclay/open-microfab-initiative/blob/main/resources/05-metrology-probing-smu-inspection.md) | `uSMU`, `PyMeasure`, `QCoDeS`, `OS4PP`, `AutoProber`, `tmm`, `pyElli`, `OpenAFM`, lock-in thermography, darkfield AOI |
-| [06-curriculum-cleanroom-wikis-ehs-grants.md](https://github.com/OpenBarclay/open-microfab-initiative/blob/main/resources/06-curriculum-cleanroom-wikis-ehs-grants.md) | MIT OCW, Stanford EE212, UCSB/SNF/Cornell/Purdue cleanroom wikis, OSHA/NIOSH/NFPA 45 EHS, open-hardware grants |
+| [01-lithography-optics-alignment-stages.md](https://github.com/adbarc92/open-microfab-initiative/blob/main/resources/01-lithography-optics-alignment-stages.md) | CMU Hacker Fab, `openMLA`, DLP471TP/DLPC1438, Moiré & Fourier alignment, lens warp, OPU autofocus, OpenFlexure stages |
+| [02-hf-free-cmos-dielectrics-deposition.md](https://github.com/adbarc92/open-microfab-initiative/blob/main/resources/02-hf-free-cmos-dielectrics-deposition.md) | Citric-acid anodized $\text{Al}_2\text{O}_3$/$\text{Ta}_2\text{O}_5$, `BDMADA-Al` non-pyrophoric ALD, IGZO + Te/TeSe CMOS, Al-safe developers, DIY PVD/sputter |
+| [03-chiplets-rdl-packaging-cooling.md](https://github.com/adbarc92/open-microfab-initiative/blob/main/resources/03-chiplets-rdl-packaging-cooling.md) | SKY130, Tiny Tapeout, IHP SG13G2, WLCSP app notes, BoW 2.0 / UCIe / AIB, SAP Cu RDL, wire bonders, microfluidic cooling |
+| [04-open-eda-tft-pdks-defect-compilers.md](https://github.com/adbarc92/open-microfab-initiative/blob/main/resources/04-open-eda-tft-pdks-defect-compilers.md) | OpenROAD, OpenLane 2, Yosys, `nextpnr`, KLayout `pya`, `ngspice`/OpenVAF, IGZO PDKs, `PyTFT`, fault-aware P&R, `OpenILT` |
+| [05-metrology-probing-smu-inspection.md](https://github.com/adbarc92/open-microfab-initiative/blob/main/resources/05-metrology-probing-smu-inspection.md) | `uSMU`, `PyMeasure`, `QCoDeS`, `OS4PP`, `AutoProber`, `tmm`, `pyElli`, `OpenAFM`, lock-in thermography, darkfield AOI |
+| [06-curriculum-cleanroom-wikis-ehs-grants.md](https://github.com/adbarc92/open-microfab-initiative/blob/main/resources/06-curriculum-cleanroom-wikis-ehs-grants.md) | MIT OCW, Stanford EE212, UCSB/SNF/Cornell/Purdue cleanroom wikis, OSHA/NIOSH/NFPA 45 EHS, open-hardware grants |
 
 ---
 
@@ -96,23 +96,23 @@ All four strategy and engineering dossiers live in [`blueprints/`](https://githu
 
 | Package | Key Capabilities |
 |---|---|
-| [`src/litho_warp/`](https://github.com/OpenBarclay/open-microfab-initiative/tree/main/src/litho_warp) | IEEE/Calma binary GDSII I/O (<2 nm round-trip), dual-frequency Moiré sub-20 nm alignment, Brown-Conrady distortion calibration & inverse warp, Abbe Fourier-optics OPC, closed-loop stepper HAL with UV interlocks, OPU Z-focus PID, 10k-site overlay Monte Carlo, 7075-T6 XY flexure OpenSCAD |
-| [`src/defect_router/`](https://github.com/OpenBarclay/open-microfab-initiative/tree/main/src/defect_router) | Spatially correlated `DefectSea`, multiplexed BIST, exact binomial + final-metal yield model, 2-layer M2/M3/double-via PathFinder router, independent geometry DRC/LVS verifier, 36-gate NAND2 4-bit adder + geometry logic simulator, `nextpnr`/`OpenROAD`/binary GDSII exporters |
-| [`src/oxide_metrology/`](https://github.com/OpenBarclay/open-microfab-initiative/tree/main/src/oxide_metrology) | Oxide-TFT I–V/TLM parameter extraction & `ngspice` export, fail-closed Keithley 2400 SCPI / `uSMU` HAL, normal reflectometry + oblique Fresnel ellipsometry (3–30 nm <0.5 nm), IGZO/TeSe CMOS inverter VTC & 11-stage BDF ring oscillator, quadrature lock-in IR thermography, fail-closed `BDMADA-Al` ALD sequencer |
-| [`src/chiplet_foundry/`](https://github.com/OpenBarclay/open-microfab-initiative/tree/main/src/chiplet_foundry) | Anodic-$\text{Al}_2\text{O}_3$ & HF/TMA/TMAH/post-TeSe thermal DRC, 8-mask Gen 1 CMOS GDSII test coupon, SAP Cu plating & 50 Ω microstrip SI, 38-IO BoW-lite padring, causal RLGC eye + CRC-16/CCITT ARQ link, 200 W laminar microfluidic cooler solver + Cu/MSLA OpenSCAD, 6 cent-verified procurement CSV BOMs |
-| [`src/open_microfab_cli/`](https://github.com/OpenBarclay/open-microfab-initiative/tree/main/src/open_microfab_cli) | Unified `open-microfab` CLI (`build-all`, `verify`, `bom`) with shared pre-hardware sign-off gates |
+| [`src/litho_warp/`](https://github.com/adbarc92/open-microfab-initiative/tree/main/src/litho_warp) | IEEE/Calma binary GDSII I/O (<2 nm round-trip), dual-frequency Moiré sub-20 nm alignment, Brown-Conrady distortion calibration & inverse warp, Abbe Fourier-optics OPC, closed-loop stepper HAL with UV interlocks, OPU Z-focus PID, 10k-site overlay Monte Carlo, 7075-T6 XY flexure OpenSCAD |
+| [`src/defect_router/`](https://github.com/adbarc92/open-microfab-initiative/tree/main/src/defect_router) | Spatially correlated `DefectSea`, multiplexed BIST, exact binomial + final-metal yield model, 2-layer M2/M3/double-via PathFinder router, independent geometry DRC/LVS verifier, 36-gate NAND2 4-bit adder + geometry logic simulator, `nextpnr`/`OpenROAD`/binary GDSII exporters |
+| [`src/oxide_metrology/`](https://github.com/adbarc92/open-microfab-initiative/tree/main/src/oxide_metrology) | Oxide-TFT I–V/TLM parameter extraction & `ngspice` export, fail-closed Keithley 2400 SCPI / `uSMU` HAL, normal reflectometry + oblique Fresnel ellipsometry (3–30 nm <0.5 nm), IGZO/TeSe CMOS inverter VTC & 11-stage BDF ring oscillator, quadrature lock-in IR thermography, fail-closed `BDMADA-Al` ALD sequencer |
+| [`src/chiplet_foundry/`](https://github.com/adbarc92/open-microfab-initiative/tree/main/src/chiplet_foundry) | Anodic-$\text{Al}_2\text{O}_3$ & HF/TMA/TMAH/post-TeSe thermal DRC, 8-mask Gen 1 CMOS GDSII test coupon, SAP Cu plating & 50 Ω microstrip SI, 38-IO BoW-lite padring, causal RLGC eye + CRC-16/CCITT ARQ link, 200 W laminar microfluidic cooler solver + Cu/MSLA OpenSCAD, 6 cent-verified procurement CSV BOMs |
+| [`src/open_microfab_cli/`](https://github.com/adbarc92/open-microfab-initiative/tree/main/src/open_microfab_cli) | Unified `open-microfab` CLI (`build-all`, `verify`, `bom`) with shared pre-hardware sign-off gates |
 
 ---
 
 ## 4. Pre-Generated Tapeout, CAD, SPICE & Procurement Bundle (`artifacts/`)
 
-Every file in [`artifacts/`](https://github.com/OpenBarclay/open-microfab-initiative/tree/main/artifacts) is deterministically generated and verified by `uv run open-microfab build-all --out artifacts`:
+Every file in [`artifacts/`](https://github.com/adbarc92/open-microfab-initiative/tree/main/artifacts) is deterministically generated and verified by `uv run open-microfab build-all --out artifacts`:
 
-- **Binary GDSII Layouts:** [`gen1_oxide_cmos_coupon.gds`](https://github.com/OpenBarclay/open-microfab-initiative/blob/main/artifacts/gen1_oxide_cmos_coupon.gds) (1,293 polygons across 8 masks + layer 99 Moiré kerf), [`adder4_adaptive_routed.gds`](https://github.com/OpenBarclay/open-microfab-initiative/blob/main/artifacts/adder4_adaptive_routed.gds) (+ [`adder4_adaptive_routed.svg`](https://github.com/OpenBarclay/open-microfab-initiative/blob/main/artifacts/adder4_adaptive_routed.svg))
-- **Stepper & EDA Outputs:** [`stepper_exposure_job.json`](https://github.com/OpenBarclay/open-microfab-initiative/blob/main/artifacts/stepper_exposure_job.json) (`0.54 µm/px` pre-distorted tiles), [`nextpnr_blackout.py`](https://github.com/OpenBarclay/open-microfab-initiative/blob/main/artifacts/nextpnr_blackout.py), [`openroad_blockages.tcl`](https://github.com/OpenBarclay/open-microfab-initiative/blob/main/artifacts/openroad_blockages.tcl)
-- **SPICE & Parametric OpenSCAD:** [`igzo_gen1.cir`](https://github.com/OpenBarclay/open-microfab-initiative/blob/main/artifacts/igzo_gen1.cir), [`tese_gen1.cir`](https://github.com/OpenBarclay/open-microfab-initiative/blob/main/artifacts/tese_gen1.cir), [`xy_flexure_mount.scad`](https://github.com/OpenBarclay/open-microfab-initiative/blob/main/artifacts/xy_flexure_mount.scad), [`microfluidic_coldplate_200w.scad`](https://github.com/OpenBarclay/open-microfab-initiative/blob/main/artifacts/microfluidic_coldplate_200w.scad)
-- **Procurement CSV BOMs:** [`artifacts/boms/`](https://github.com/OpenBarclay/open-microfab-initiative/tree/main/artifacts/boms) (6 verified BOMs from \$475 to \$60,000)
-- **Sign-Off Report:** [`pre_hardware_readiness_report.json`](https://github.com/OpenBarclay/open-microfab-initiative/blob/main/artifacts/pre_hardware_readiness_report.json)
+- **Binary GDSII Layouts:** [`gen1_oxide_cmos_coupon.gds`](https://github.com/adbarc92/open-microfab-initiative/blob/main/artifacts/gen1_oxide_cmos_coupon.gds) (1,293 polygons across 8 masks + layer 99 Moiré kerf), [`adder4_adaptive_routed.gds`](https://github.com/adbarc92/open-microfab-initiative/blob/main/artifacts/adder4_adaptive_routed.gds) (+ [`adder4_adaptive_routed.svg`](https://github.com/adbarc92/open-microfab-initiative/blob/main/artifacts/adder4_adaptive_routed.svg))
+- **Stepper & EDA Outputs:** [`stepper_exposure_job.json`](https://github.com/adbarc92/open-microfab-initiative/blob/main/artifacts/stepper_exposure_job.json) (`0.54 µm/px` pre-distorted tiles), [`nextpnr_blackout.py`](https://github.com/adbarc92/open-microfab-initiative/blob/main/artifacts/nextpnr_blackout.py), [`openroad_blockages.tcl`](https://github.com/adbarc92/open-microfab-initiative/blob/main/artifacts/openroad_blockages.tcl)
+- **SPICE & Parametric OpenSCAD:** [`igzo_gen1.cir`](https://github.com/adbarc92/open-microfab-initiative/blob/main/artifacts/igzo_gen1.cir), [`tese_gen1.cir`](https://github.com/adbarc92/open-microfab-initiative/blob/main/artifacts/tese_gen1.cir), [`xy_flexure_mount.scad`](https://github.com/adbarc92/open-microfab-initiative/blob/main/artifacts/xy_flexure_mount.scad), [`microfluidic_coldplate_200w.scad`](https://github.com/adbarc92/open-microfab-initiative/blob/main/artifacts/microfluidic_coldplate_200w.scad)
+- **Procurement CSV BOMs:** [`artifacts/boms/`](https://github.com/adbarc92/open-microfab-initiative/tree/main/artifacts/boms) (6 verified BOMs from \$475 to \$60,000)
+- **Sign-Off Report:** [`pre_hardware_readiness_report.json`](https://github.com/adbarc92/open-microfab-initiative/blob/main/artifacts/pre_hardware_readiness_report.json)
 
 ---
 
@@ -120,14 +120,14 @@ Every file in [`artifacts/`](https://github.com/OpenBarclay/open-microfab-initia
 
 This project welcomes software, EDA, compact-modeling, KiCad, and wet-bench contributors while physical hardware financing is staged:
 
-- Start with **[CONTRIBUTING.md](https://github.com/OpenBarclay/open-microfab-initiative/blob/main/CONTRIBUTING.md)** and **[ROADMAP.md](https://github.com/OpenBarclay/open-microfab-initiative/blob/main/ROADMAP.md)** for open software & hardware replication tracks.
-- Review **[SPECS.md](https://github.com/OpenBarclay/open-microfab-initiative/blob/main/SPECS.md)**, **[SPECS_P2.md](https://github.com/OpenBarclay/open-microfab-initiative/blob/main/SPECS_P2.md)**, and **[GAPS.md](https://github.com/OpenBarclay/open-microfab-initiative/blob/main/GAPS.md)** for module contracts and numerical tolerances.
-- Follow **[SAFETY.md](https://github.com/OpenBarclay/open-microfab-initiative/blob/main/SAFETY.md)**, **[SECURITY.md](https://github.com/OpenBarclay/open-microfab-initiative/blob/main/SECURITY.md)**, and **[CODE_OF_CONDUCT.md](https://github.com/OpenBarclay/open-microfab-initiative/blob/main/CODE_OF_CONDUCT.md)**.
-- Academic or lab citations: see **[CITATION.cff](https://github.com/OpenBarclay/open-microfab-initiative/blob/main/CITATION.cff)**.
+- Start with **[CONTRIBUTING.md](https://github.com/adbarc92/open-microfab-initiative/blob/main/CONTRIBUTING.md)** and **[ROADMAP.md](https://github.com/adbarc92/open-microfab-initiative/blob/main/ROADMAP.md)** for open software & hardware replication tracks.
+- Review **[SPECS.md](https://github.com/adbarc92/open-microfab-initiative/blob/main/SPECS.md)**, **[SPECS_P2.md](https://github.com/adbarc92/open-microfab-initiative/blob/main/SPECS_P2.md)**, and **[GAPS.md](https://github.com/adbarc92/open-microfab-initiative/blob/main/GAPS.md)** for module contracts and numerical tolerances.
+- Follow **[SAFETY.md](https://github.com/adbarc92/open-microfab-initiative/blob/main/SAFETY.md)**, **[SECURITY.md](https://github.com/adbarc92/open-microfab-initiative/blob/main/SECURITY.md)**, and **[CODE_OF_CONDUCT.md](https://github.com/adbarc92/open-microfab-initiative/blob/main/CODE_OF_CONDUCT.md)**.
+- Academic or lab citations: see **[CITATION.cff](https://github.com/adbarc92/open-microfab-initiative/blob/main/CITATION.cff)**.
 
 ## License
 
-Multi-licensed for maximum compatibility across code, hardware, and documentation (see [LICENSE](https://github.com/OpenBarclay/open-microfab-initiative/blob/main/LICENSE)):
-- **Software, EDA, PDK, CLI, Tests, & Generated Scripts/Netlists:** [Apache-2.0](https://github.com/OpenBarclay/open-microfab-initiative/blob/main/LICENSES/Apache-2.0.txt)
-- **Open Hardware CAD, GDSII Layouts, Exposure Manifests, & BOMs:** [CERN-OHL-P-2.0](https://github.com/OpenBarclay/open-microfab-initiative/blob/main/LICENSES/CERN-OHL-P-2.0.txt)
-- **Blueprints, Specs, & Documentation:** [CC-BY-4.0](https://github.com/OpenBarclay/open-microfab-initiative/blob/main/LICENSES/CC-BY-4.0.txt)
+Multi-licensed for maximum compatibility across code, hardware, and documentation (see [LICENSE](https://github.com/adbarc92/open-microfab-initiative/blob/main/LICENSE)):
+- **Software, EDA, PDK, CLI, Tests, & Generated Scripts/Netlists:** [Apache-2.0](https://github.com/adbarc92/open-microfab-initiative/blob/main/LICENSES/Apache-2.0.txt)
+- **Open Hardware CAD, GDSII Layouts, Exposure Manifests, & BOMs:** [CERN-OHL-P-2.0](https://github.com/adbarc92/open-microfab-initiative/blob/main/LICENSES/CERN-OHL-P-2.0.txt)
+- **Blueprints, Specs, & Documentation:** [CC-BY-4.0](https://github.com/adbarc92/open-microfab-initiative/blob/main/LICENSES/CC-BY-4.0.txt)
