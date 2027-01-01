@@ -21,6 +21,7 @@ LAYERS = ("M2", "M3")
 
 _NAND_DEVICES = 4  # transistor order per site: PA, PB, NA, NB, then series test-access devices
 _CONTROL_PADS = 6  # VDD, GND, CLK, A, B, sense
+_FINAL_METAL_PER_GATE = 4  # wafer-unique final-metal features per gate that must all be good
 _PATTERNS = ((1, 1), (0, 1), (1, 1), (1, 0))  # two-pattern stuck-open test, NAND -> 0, 1, 0, 1
 
 
@@ -148,6 +149,13 @@ def run_multiplexed_bist(
     }
 
 
+def final_metal_survival(n_gates: int, final_metal_ppm: float) -> float:
+    """Probability that every final-metal feature of ``n_gates`` gates is defect free."""
+    if not 0.0 <= final_metal_ppm <= 1e6:
+        raise ValueError("final_metal_ppm must be in [0, 1e6]")
+    return (1.0 - final_metal_ppm * 1e-6) ** (_FINAL_METAL_PER_GATE * n_gates)
+
+
 def analytical_yield_model(
     p_transistor: float,
     target_gates: int,
@@ -161,8 +169,7 @@ def analytical_yield_model(
         raise ValueError("p_transistor must be in (0, 1] and target_avail in (0, 1)")
     if min(target_gates, d_per_site, k_per_neighborhood) < 1:
         raise ValueError("target_gates, d_per_site and k_per_neighborhood must be positive")
-    if not 0.0 <= final_metal_ppm <= 1e6:
-        raise ValueError("final_metal_ppm must be in [0, 1e6]")
+    metal = final_metal_survival(target_gates, final_metal_ppm)
     k = k_per_neighborhood
     q = p_transistor**d_per_site
     neighborhoods = math.ceil(target_gates / k)
@@ -180,7 +187,6 @@ def analytical_yield_model(
         mid = (low + high) // 2
         low, high = (low, mid) if availability(mid) >= target_avail else (mid + 1, high)
 
-    metal = (1.0 - final_metal_ppm * 1e-6) ** (4 * target_gates)
     return {
         "site_survival": q,
         "neighborhoods": neighborhoods,
