@@ -160,10 +160,27 @@ def route_all(pin_tiles: dict[str, list[Tile]], allowed: set[Tile]) -> dict[str,
     return {name: edges for name, (_, edges) in trees.items()}
 
 
+def primary_pins(netlist: dict) -> dict[tuple[str, str], str]:
+    """Map each ``(gate, pin)`` driven from off-fabric to its primary input name."""
+    gates, owner = set(netlist["gates"]), {}
+    for name, members in netlist.get("primary_inputs", {}).items():
+        for gate, pin in members:
+            if gate not in gates or pin not in ("A", "B"):
+                raise ValueError(f"primary input {name!r} references unknown pin {gate}.{pin}")
+            if (gate, pin) in owner:
+                raise ValueError(f"pin {gate}.{pin} has more than one primary input")
+            owner[gate, pin] = name
+    return owner
+
+
 def assign_pins(netlist: dict) -> tuple[dict[str, list[tuple[str, str]]], dict[str, list[str]]]:
-    """Assign each netlist source to ``Y`` and each destination to a free ``A``/``B`` input."""
-    gates = set(netlist["gates"])
-    free_in: dict[str, list[str]] = {g: ["A", "B"] for g in netlist["gates"]}
+    """Assign each netlist source to ``Y`` and each destination to a free ``A``/``B`` input.
+
+    Pins claimed by ``primary_inputs`` are never given to a routed net. The second result lists the
+    input pins left with neither a net nor a primary input.
+    """
+    gates, primary = set(netlist["gates"]), primary_pins(netlist)
+    free_in = {g: [p for p in ("A", "B") if (g, p) not in primary] for g in netlist["gates"]}
     used_drivers: set[str] = set()
     pins: dict[str, list[tuple[str, str]]] = {}
     for net in netlist["nets"]:

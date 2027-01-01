@@ -12,6 +12,7 @@ from defect_router._pnr import (
     connected_regions,
     neighbors,
     place,
+    primary_pins,
     route_all,
     to_metal,
 )
@@ -149,8 +150,14 @@ def verify_routed_layout(netlist: dict, routed: dict, defect_map: dict) -> dict:
     if len(gate_at) != len(placement):
         errors.append("two gates share a site")
 
+    # A and B are interchangeable unless a primary input already drives that exact pin.
+    primary = primary_pins(netlist)
+
+    def label(gate: str | None, pin: str) -> tuple[str | None, str]:
+        return gate, "Y" if pin == "Y" else "primary" if (gate, pin) in primary else "in"
+
     terminal = {
-        (0, r * tps + dy, c * tps + dx): (gate_at.get((r, c)), "Y" if pin == "Y" else "in")
+        (0, r * tps + dy, c * tps + dx): label(gate_at.get((r, c)), pin)
         for r in range(rows)
         for c in range(cols)
         for pin, (dy, dx) in offsets.items()
