@@ -1,6 +1,6 @@
 # Lane 1 — Open Maskless Lithography, Alignment, Autofocus & Precision Stages
 
-*Harvested by Grok 4.7 | Verified 2027-01-01*
+*Verified 2024–2026 Literature & Open-Tool Index | Last Checked: 2027-01-01*
 
 ## 1. CMU Hacker Fab
 

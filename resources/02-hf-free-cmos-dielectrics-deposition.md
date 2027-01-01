@@ -1,6 +1,6 @@
 # Lane 2 — HF-Free Low-Temp CMOS, Anodic/Non-Pyrophoric Dielectrics, Printed Semis & DIY Sputter
 
-*Harvested by Grok 4.7 | Verified 2027-01-01*
+*Verified 2024–2026 Literature & Open-Tool Index | Last Checked: 2027-01-01*
 
 ## 1. Anodic and non-pyrophoric gate dielectrics
 

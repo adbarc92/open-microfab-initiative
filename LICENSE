@@ -4,9 +4,9 @@ This repository contains software, open hardware designs, and technical document
 
 | Scope | Paths | License | SPDX Identifier |
 |---|---|---|---|
-| **Software, EDA, PDK, CLI, Tests, & Generated Scripts/Netlists** | `src/`, `tests/`, `examples/`, `pyproject.toml`, `uv.lock`, `.github/`, `artifacts/*.py`, `artifacts/*.tcl`, `artifacts/*.cir` | Apache License, Version 2.0 | `Apache-2.0` |
+| **Software, EDA, PDK, CLI, Tests, & Generated Scripts/Netlists** | `src/`, `tests/`, `examples/`, `scripts/`, `pyproject.toml`, `uv.lock`, `.github/`, `artifacts/*.py`, `artifacts/*.tcl`, `artifacts/*.cir` | Apache License, Version 2.0 | `Apache-2.0` |
 | **Open Hardware CAD, GDSII Layouts, Exposure Manifests, & BOMs** | `artifacts/*.gds`, `artifacts/*.scad`, `artifacts/*.svg`, `artifacts/*.json`, `artifacts/boms/*.csv` | CERN Open Hardware Licence Version 2 — Permissive | `CERN-OHL-P-2.0` |
-| **Documentation, Blueprints, Specs, Resource Library, & Policies** | `blueprints/`, `resources/`, `*.md`, `CITATION.cff` | Creative Commons Attribution 4.0 International | `CC-BY-4.0` |
+| **Documentation, Blueprints, Specs, Resource Library, Figures, & Policies** | `blueprints/`, `resources/`, `docs/`, `*.md`, `CITATION.cff` | Creative Commons Attribution 4.0 International | `CC-BY-4.0` |
 
 Verbatim canonical license texts are bundled in `LICENSES/`:
 - [LICENSES/Apache-2.0.txt](LICENSES/Apache-2.0.txt) — https://www.apache.org/licenses/LICENSE-2.0

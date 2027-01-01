@@ -37,6 +37,31 @@ flowchart LR
 
 ---
 
+## Visual Showcase (Generated Live from Code & Binary GDSII)
+
+All figures below are deterministically rendered directly from our Python physics solvers and exported binary `.gds` files via `uv run python scripts/render_showcase.py`:
+
+| Gen 1 8-Mask HF-Free Oxide-CMOS Coupon (`1,293` GDSII Polygons) | 4-Bit NAND2 Adder Routed Around 81 Simulated Wafer Defects |
+|---|---|
+| ![Gen 1 CMOS Coupon GDSII](https://raw.githubusercontent.com/adbarc92/open-microfab-initiative/main/docs/images/gen1_cmos_coupon_map.svg) | ![Adaptive 4-Bit NAND2 Adder](https://raw.githubusercontent.com/adbarc92/open-microfab-initiative/main/docs/images/adder4_adaptive_routed.svg) |
+
+![Abbe Fourier-Optics Grayscale OPC Before and After](https://raw.githubusercontent.com/adbarc92/open-microfab-initiative/main/docs/images/opc_before_after.svg)
+
+![IGZO/TeSe CMOS Inverter VTC and 11-Stage Ring Oscillator](https://raw.githubusercontent.com/adbarc92/open-microfab-initiative/main/docs/images/cmos_ring_osc_vtc.svg)
+
+---
+
+## Honest Scope: Verified in Code/CI Today vs. Not Yet Lab-Proven
+
+| Subsystem | Verified in Deterministic Code & Cross-OS CI Today (v0.1.0) | Not Yet Physically Fabricated / Seeking Lab Replication |
+|---|---|---|
+| **Computational Lithography** | Binary GDSII I/O (<2 nm), Moiré sub-20 nm phase recovery, Brown-Conrady inverse warp, Abbe grayscale OPC (`-88.5%` MSE), 10k-site overlay Monte Carlo (`450.6 nm` p99.73), parametric flexure CAD | CNC machining of `xy_flexure_mount.scad`, physical OPU Z-focus loop, and 10,000-site developed-resist overlay qualification on Hacker Fab V2.1 |
+| **Defect-Tolerant EDA** | 94%-yield spatially correlated `DefectSea`, BIST, PathFinder M2/M3/double-via router, independent geometry DRC/LVS, extracted 4-bit adder arithmetic, binary GDSII + `nextpnr`/`OpenROAD` export | Live KLayout DRC deck CI, physical 32-pad flying probe card PCB, and real wafer-unique final-metal exposure |
+| **HF-Free Oxide CMOS & Metrology** | Chemical/thermal DRC (blocks HF, BOE, TMA, silane, TMAH, >150 °C post-TeSe), oblique ellipsometry (`0.002 nm` fit err on `19.5 nm`), IGZO/TeSe VTC (`NM > 1.0 V`) & `909 kHz` 11-stage RO ODEs, fail-closed SMU & ALD HALs | Physical wet-bench citric-acid anodic $\text{Al}_2\text{O}_3$ breakdown + IGZO/TeSe co-sputtered inverter/ring-oscillator bring-up on `gen1_oxide_cmos_coupon.gds` |
+| **Chiplet Packaging & Cooling** | Faraday SAP Cu plating, 50 Ω microstrip SI, causal RLGC BoW-lite eye (`743.9 mV` @ 2 Gbps), CRC-16 ARQ, Shah-London 200 W cooler (`Re=345.9`, `R_sys=0.081 K/W` ideal), cent-verified BOMs | CNC copper cold plate + MSLA manifold $\Delta P / R_\theta$ bench test, SAP Cu test coupon, and Tier 1/2/Co-op hardware procurement |
+
+---
+
 ## 60-Second Quickstart (No Hardware Required)
 
 Requires Python `>=3.11` and [`uv`](https://docs.astral.sh/uv/) (pure Python + NumPy + SciPy + NetworkX — zero proprietary EDA tools):

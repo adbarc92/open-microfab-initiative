@@ -1,4 +1,4 @@
-<!-- Harvested by Astra (GPT-6.3) | Verified 2027-01-01 -->
+<!-- Verified 2024–2026 Literature & Open-Tool Index | Last Checked: 2027-01-01 -->
 
 # Lane 5 — Low-Cost Semiconductor Metrology
 

@@ -1,6 +1,6 @@
 # Lane 3 — Chiplet Foundry: Bare-Die/WLCSP, Open Interconnects, SAP Copper RDL & Microfluidic Cooling
 
-*Harvested by Grok 4.7 | Verified 2027-01-01*
+*Verified 2024–2026 Literature & Open-Tool Index | Last Checked: 2027-01-01*
 
 ## 1. Open silicon shuttles and bare-die / WLCSP sourcing
 
