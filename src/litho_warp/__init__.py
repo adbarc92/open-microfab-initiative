@@ -1,5 +1,6 @@
-"""Moire alignment, distortion warp and upgrade-kit models for open DMD steppers."""
+"""Moire alignment, distortion warp, OPC, GDSII I/O and stepper HAL for open DMD steppers."""
 
+from litho_warp.gds_io import read_gds, write_gds
 from litho_warp.hardware import (
     generate_flexure_mount_scad,
     generate_upgrade_kit_bom,
@@ -11,6 +12,12 @@ from litho_warp.moire import (
     generate_dual_grating_pattern,
     validate_mirrored_marks,
 )
+from litho_warp.opc import optimize_grayscale_opc, simulate_aerial_image
+from litho_warp.stepper_hal import (
+    InterlockError,
+    MockStepperHardware,
+    build_multi_tile_job,
+)
 from litho_warp.warp import (
     apply_optical_distortion,
     fit_optical_distortion,
@@ -20,7 +27,10 @@ from litho_warp.warp import (
 )
 
 __all__ = [
+    "InterlockError",
+    "MockStepperHardware",
     "apply_optical_distortion",
+    "build_multi_tile_job",
     "estimate_moire_shift_um",
     "fit_optical_distortion",
     "generate_dual_grating_pattern",
@@ -29,7 +39,11 @@ __all__ = [
     "generate_upgrade_kit_bom",
     "invert_optical_distortion",
     "monte_carlo_overlay_budget",
+    "optimize_grayscale_opc",
+    "read_gds",
     "seam_feather_weights",
+    "simulate_aerial_image",
     "simulate_opu_focus_loop",
     "validate_mirrored_marks",
+    "write_gds",
 ]
