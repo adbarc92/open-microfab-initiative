@@ -10,6 +10,9 @@ dependencies = [
     "networkx>=3.3",
 ]
 
+[project.scripts]
+open-microfab = "open_microfab_cli.cli:main"
+
 [dependency-groups]
 dev = [
     "pytest>=8.3.0",
@@ -26,6 +29,7 @@ packages = [
     "src/defect_router",
     "src/oxide_metrology",
     "src/chiplet_foundry",
+    "src/open_microfab_cli",
 ]
 
 [tool.pytest.ini_options]

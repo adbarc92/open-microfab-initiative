@@ -1,0 +1,10 @@
+subsystem,item,part_number,supplier,qty,unit_cost_usd,ext_cost_usd,notes
+Lithography and sputter,Hacker Fab stepper and sputter RDL upgrades,TBD,Multiple,1,6000.00,6000.00,Assumes existing Tier 2 stepper and sputter access; Blueprint engineering allowance; select part and quote before ordering
+Wire bonding,"Kulicke & Soffa ball bonder, used",4524AD,TBD (surplus),1,10000.00,10000.00,"Used range $5,600-$15,000; alternative West Bond 7476E at $13,000-$17,500"
+Copper plating,"SAP acid-Cu tank, rectifiers, wet bench, ventilation and waste handling",TBD,TBD,1,9000.00,9000.00,Blueprint engineering allowance; select part and quote before ordering
+Lamination and cure,"Dry-film laminator, plasma cleaner, polyimide cure oven and reflow",TBD,TBD,1,6000.00,6000.00,Blueprint engineering allowance; select part and quote before ordering
+Assembly and inspection,Optical die placement and inspection microscope,TBD,TBD,1,6000.00,6000.00,Defer the EUR 20k flip-chip bonder until Gen 2; Blueprint engineering allowance; select part and quote before ordering
+Metrology,Profilometer and cross-section preparation,TBD,TBD,1,4000.00,4000.00,Blueprint engineering allowance; select part and quote before ordering
+Electrical test,Used high-bandwidth scope / TDR access and test fixtures,TBD,TBD (surplus),1,8000.00,8000.00,Blueprint engineering allowance; select part and quote before ordering
+Cooling,Cooling fabrication and instrumentation,TBD,TBD,1,3000.00,3000.00,Blueprint engineering allowance; select part and quote before ordering
+Consumables,Consumables and contingency,TBD,Multiple,1,8000.00,8000.00,Blueprint engineering allowance; select part and quote before ordering

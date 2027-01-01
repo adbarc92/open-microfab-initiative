@@ -1,0 +1,30 @@
+subsystem,item,part_number,supplier,qty,unit_cost_usd,ext_cost_usd,notes
+Maskless stepper,TI DLP471TP projector EVM,DLPDLCR471TPEVM,Texas Instruments,1,999.00,999.00,"Mouser $1,198.84; DLP4710EVM-LC is not pin-compatible without the Molex 0874381043 LED harness swap"
+Maskless stepper,Lumileds 410 nm UV LED,L1F3-U400200012000,DigiKey,4,10.50,42.00,Four LEDs per stepper
+Maskless stepper,Basler acA1920-40uc camera,106910,Basler,1,609.00,609.00,Edmund Optics $699
+Maskless stepper,10x DIN objective,TBD,Edmund Optics,1,159.00,159.00,Blueprint gives price but no catalog number; take it from the Hacker Fab V2.1 BOM
+Maskless stepper,Optomechanics set,TBD,Thorlabs,1,736.52,736.52,Multi-part lot; itemize from the Hacker Fab V2.1 BOM before ordering
+Maskless stepper,Balance of Hacker Fab V2.1 base stepper BOM,TBD,Multiple,1,469.48,469.48,"Derived: $3,015 blueprint base BOM less the itemized stepper lines; itemize before ordering"
+Stepper calibration and optics,Chrome calibration target,R1L3S3P,Thorlabs,1,292.00,292.00,Distortion and scale calibration
+Stepper calibration and optics,20x 0.40 NA objective,RMS20X,Thorlabs,1,554.00,554.00,"Defer RMS20X-PF fluorite ($1,568) until 2 um lines resolve routinely"
+Stepper controller,Raspberry Pi Pico 2,SC1631,DigiKey,1,6.12,6.12,RP2350 controller upgrade
+Stepper controller,Magnetic encoder,MT6835,TBD,1,4.88,4.88,Blueprint lists about $5; set to $4.88 to match the $857 upgrade subtotal
+Vacuum,"Pfeiffer HiCube 80 turbo pumping station, tested used",HiCube 80,eBay (surplus),1,3800.00,3800.00,"Surplus price varies; new HiCube 80 Neo is $9,500 from AJVS"
+Vacuum,"Chamber, KF/CF fittings, gate valve, viewport and feedthroughs",TBD,TBD,1,2500.00,2500.00,Blueprint engineering allowance; select part and quote before ordering
+Vacuum,Full-range vacuum gauge and controller,TBD,TBD,1,850.00,850.00,Blueprint engineering allowance; select part and quote before ordering
+Cooling,Closed-loop water chiller for magnetron and turbo,TBD,TBD,1,950.00,950.00,Blueprint engineering allowance; select part and quote before ordering
+Sputtering,2 in RF magnetron gun and used 13.56 MHz 300 W RF generator with matcher,TBD,TBD (surplus),1,4100.00,4100.00,Blueprint engineering allowance; select part and quote before ordering
+Process gas,Alicat BASIS argon mass flow controller,BC-002L,Alicat,1,405.00,405.00,Alternative: used MC-1SLPM-D at $525
+Process gas,"Argon cylinder, regulator and gas lines",TBD,TBD,1,450.00,450.00,Derived: $855 gas subtotal less the $405 MFC; Blueprint engineering allowance; select part and quote before ordering
+Sputter targets,"IGZO target, 2 in x 1/8 in, Cu-bonded",TA2406,MSE Supplies (MSE PRO),1,799.00,799.00,Verify 1:1:1 molar ratio on the quote
+Sputter targets,"Tellurium target, 2 in x 1/8 in, Cu-bonded",TBD,QSAM,1,715.00,715.00,Unbonded $635; TeSe is quote-only
+Substrates,"Conductive Si wafer, 100 mm, 300 nm thermal oxide, 0.001-0.005 ohm cm",Fm300SOonSIBa100D05C1R0001,MTI,1,109.95,109.95,Blueprint gives no wafer count; set quantity before ordering
+Substrates and sources,"Al source, shadow masks, chamber liners and further wafers",TBD,TBD,1,1100.05,1100.05,"Derived: $1,210 subtotal less one test wafer; Blueprint engineering allowance; select part and quote before ordering"
+Electrical test,"Keithley 2400 SourceMeter, tested used",2400,TBD (US surplus),1,3000.00,3000.00,"Low end of the $3,000-$3,900 tested US range"
+Electrical test,Secondary programmable bias channel for gate sweeps,TBD,TBD,1,300.00,300.00,"Derived: $3,300 subtotal less the Keithley 2400; one 2400 sweeps only one terminal"
+Electrical test,"Probe station, manipulators and shielded cabling",TBD,TBD,1,950.00,950.00,Blueprint engineering allowance; select part and quote before ordering
+Clean zone,"HEPA FFU clean hood, amber >500 nm lighting and vibration isolation",TBD,TBD,1,950.00,950.00,Blueprint engineering allowance; select part and quote before ordering
+Facility,Ducted 4 ft fume hood and exhaust provision,TBD,TBD,1,3000.00,3000.00,Blueprint engineering allowance; select part and quote before ordering
+Facility,"Electrical circuits, interlocks, wet bench, DI, hotplates and oven",TBD,TBD,1,3150.00,3150.00,Blueprint engineering allowance; select part and quote before ordering
+EHS,Initial hazardous-waste pickup contract,TBD,TBD,1,850.00,850.00,Blueprint engineering allowance; select part and quote before ordering
+Logistics,"Freight, tax, seals, spares and contingency",TBD,Multiple,1,3149.00,3149.00,Blueprint engineering allowance; select part and quote before ordering

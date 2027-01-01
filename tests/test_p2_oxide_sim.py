@@ -1,8 +1,14 @@
 import numpy as np
 import pytest
 
-from oxide_metrology.cmos_sim import simulate_cmos_inverter_vtc, simulate_ring_oscillator
-from oxide_metrology.ellipsometry import fit_ellipsometry_thickness, simulate_ellipsometry
+from oxide_metrology.cmos_sim import (
+    simulate_cmos_inverter_vtc,
+    simulate_ring_oscillator,
+)
+from oxide_metrology.ellipsometry import (
+    fit_ellipsometry_thickness,
+    simulate_ellipsometry,
+)
 from oxide_metrology.instrument_hal import ComplianceError, DualSmuHal
 
 

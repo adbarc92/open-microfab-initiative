@@ -30,15 +30,35 @@ Every URL, GitHub/Codeberg/GitLab repository, DOI, manual, and standard below wa
 
 ---
 
-## 3. Executable Reference Stack (`src/` + `tests/` — Closes G1–G12)
+## 3. Executable Reference Stack (`src/` + `tests/` — Phase 1 + Phase 2 Pre-Hardware Stack)
 
-Run the full verified test & lint suite with `uv run pytest -v` and `uv run ruff check src tests`:
+Run the full verified test & lint suite or regenerate the complete pre-hardware tapeout, EDA, CAD, SPICE, and procurement bundle:
+
+```bash
+uv run ruff check src tests
+uv run pytest -v
+uv run open-microfab build-all --out artifacts
+uv run open-microfab verify
+```
 
 | Package | Closes | Key Modules |
 |---|---|---|
-| `src/litho_warp/` | G1, G2, G5 | `moire.py` (dual-frequency heterodyne sub-20 nm alignment), `warp.py` (Brown-Conrady distortion fit/inversion, 2×2 sub-pixel passes, linear seam feather), `hardware.py` (OPU Z-focus PID, 10k-site Monte Carlo budget, $895 BOM, flexure OpenSCAD) |
-| `src/defect_router/` | G3, G8 | `sea.py` (spatially correlated `DefectSea`, switch-level multiplexed BIST, exact binomial + final-metal yield model), `_pnr.py` & `compiler.py` (PathFinder rip-up 2-layer M2/M3/double-via router, independent geometry DRC/LVS verifier, `nextpnr`/`OpenROAD`/KLayout/SVG exporters) |
-| `src/oxide_metrology/` | G4, G6, G7, G9 | `tft_extract.py` (oxide-TFT mobility/$V_{\text{th}}$/SS/$D_{it}$/TLM + `ngspice` generator), `reflectometry.py` (exact 2×2 Abeles transfer-matrix multilayer fitter), `lockin_ir.py` (quadrature I/Q lock-in thermography), `ald_sequencer.py` (fail-closed `BDMADA-Al` + $\text{H}_2\text{O}$ valve interlocks) |
-| `src/chiplet_foundry/` | G10, G11, G12 | `oxide_pdk.py` (1.3 nm/V anodic $\text{Al}_2\text{O}_3$ + HF/TMA/TMAH/post-TeSe thermal DRC + 8-mask Gen 1 traveler), `sap_interposer.py` (Faraday Cu plating, Hammerstad 50 Ω microstrip SI, 38-IO BoW-lite padring), `microfluidic_cooler.py` (Shah-London 200 W laminar solver + parametric Cu/MSLA OpenSCAD) |
+| `src/litho_warp/` | G1, G2, G5 | `gds_io.py` (IEEE/Calma binary GDSII reader/writer, <2 nm round-trip), `moire.py` (dual-frequency heterodyne sub-20 nm alignment), `warp.py` (Brown-Conrady distortion fit/inversion, 2×2 sub-pixel passes, linear seam feather), `opc.py` (partially coherent Abbe Fourier-optics simulator & grayscale inverse lithography), `stepper_hal.py` (Hacker Fab closed-loop flexure/UV-interlock HAL & multi-tile warped job builder), `hardware.py` (OPU Z-focus PID, 10k-site Monte Carlo budget, $895 BOM, flexure OpenSCAD) |
+| `src/defect_router/` | G3, G8 | `sea.py` (spatially correlated `DefectSea`, switch-level multiplexed BIST, exact binomial + final-metal yield model), `_pnr.py` & `compiler.py` (PathFinder rip-up 2-layer M2/M3/double-via router, independent geometry DRC/LVS verifier, `nextpnr`/`OpenROAD`/SVG exporters), `cpu_sim.py` (36-gate pure-NAND2 4-bit ripple-carry adder, geometry-extracted logic simulator, Monte Carlo routed yield), `gds_export.py` (wafer-unique binary GDSII export with wafer-map compatibility checks) |
+| `src/oxide_metrology/` | G4, G6, G7, G9 | `tft_extract.py` (oxide-TFT mobility/$V_{\text{th}}$/SS/$D_{it}$/TLM + `ngspice` generator), `instrument_hal.py` (fail-closed Keithley 2400 SCPI / `uSMU` compliance HAL & transfer/output sweeps), `reflectometry.py` (normal-incidence 2×2 Abeles transfer-matrix fitter), `ellipsometry.py` (oblique-incidence Fresnel transfer-matrix fitter recovering 3–30 nm films to <0.5 nm), `cmos_sim.py` (smooth Shichman-Hodges IGZO/TeSe CMOS inverter VTC + 11-stage BDF ring oscillator), `lockin_ir.py` (quadrature I/Q lock-in thermography), `ald_sequencer.py` (fail-closed `BDMADA-Al` + $\text{H}_2\text{O}$ valve interlocks) |
+| `src/chiplet_foundry/` | G10, G11, G12 | `oxide_pdk.py` (1.3 nm/V anodic $\text{Al}_2\text{O}_3$ + HF/TMA/TMAH/post-TeSe thermal DRC + 8-mask Gen 1 traveler), `test_chip_gds.py` (8-mask Gen 1 HF-free CMOS test coupon `.gds` with perimeter anodization bus, 4 mirrored Moiré stations, MIMs, TLM ladders, n/pFETs, INV, NAND2, 11-stage ring osc), `sap_interposer.py` (Faraday Cu plating, Hammerstad 50 Ω microstrip SI, 38-IO BoW-lite padring), `bow_channel.py` (causal RLGC/skin-effect/bond-inductance eye simulator + CRC-16/CCITT ARQ link), `microfluidic_cooler.py` (Shah-London 200 W laminar solver + parametric Cu/MSLA OpenSCAD), `procurement.py` (6 cent-verified procurement CSV BOMs) |
+| `src/open_microfab_cli/` | Unified CLI | `cli.py` (`open-microfab build-all`, `verify`, `bom`) — builds and round-trip-verifies the entire pre-hardware artifact bundle under `artifacts/` |
 
-See [SPECS.md](SPECS.md) and [GAPS.md](GAPS.md) for full contracts and cross-model review audit trail.
+---
+
+## 4. Generated Pre-Hardware Tapeout, CAD, SPICE & Procurement Bundle (`artifacts/`)
+
+Generated deterministically by `uv run open-microfab build-all --out artifacts`:
+
+- **Binary GDSII Tapeout Files:** `artifacts/gen1_oxide_cmos_coupon.gds` (8-mask Gen 1 CMOS coupon + layer 99 Moiré marks), `artifacts/adder4_adaptive_routed.gds` (+ `adder4_adaptive_routed.svg`)
+- **Stepper & EDA Outputs:** `artifacts/stepper_exposure_job.json` (0.54 µm/px pre-distorted, seam-feathered tiles), `artifacts/nextpnr_blackout.py`, `artifacts/openroad_blockages.tcl`
+- **SPICE Compact Models & Parametric OpenSCAD:** `artifacts/igzo_gen1.cir`, `artifacts/tese_gen1.cir`, `artifacts/xy_flexure_mount.scad`, `artifacts/microfluidic_coldplate_200w.scad`
+- **Verified Procurement BOMs (`artifacts/boms/`):** `tier1_desk_bom.csv` (\$2,598), `tier2_lean_shared_bom.csv` (\$25,000), `tier2_complete_surplus_bom.csv` (\$35,000), `pillar1_sub500nm_upgrade_bom.csv` (\$895), `cooler_200w_bom.csv` (\$475), `coop_foundry_one_bom.csv` (\$60,000)
+- **Sign-Off Report:** `artifacts/pre_hardware_readiness_report.json`
+
+See [SPECS.md](SPECS.md), [SPECS_P2.md](SPECS_P2.md), and [GAPS.md](GAPS.md) for full contracts and cross-model review audit trail.

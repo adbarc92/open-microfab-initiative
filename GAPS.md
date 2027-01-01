@@ -37,14 +37,19 @@
 
 ---
 
-## Implementation Status Matrix (G1–G12 Closed in Code/CAD/Specs)
+## Implementation Status Matrix (Phase 1 G1–G12 + Phase 2 Pre-Hardware Tapeout Stack)
 
-| Gap | Closed By | Author | Cross-Family Reviewer | Status |
+| Gap / Phase | Closed By | Author | Cross-Family Reviewer | Status |
 |---|---|---|---|---|
-| **G1, G2, G5** | `src/litho_warp/{moire,warp,hardware}.py` | Claude Opus 5.6 | Astra + Neon | Implemented, 3 P1/P2 findings fixed, tested |
-| **G3, G8** | `src/defect_router/{sea,_pnr,compiler}.py` | Claude Opus 5.6 | Astra + Neon | Implemented, 9 P0/P1/P2/P3 findings fixed, tested |
-| **G4, G6, G7, G9** | `src/oxide_metrology/{tft_extract,reflectometry,lockin_ir,ald_sequencer}.py` | Astra (GPT-6.3) | Neon | Implemented, 2 P2 findings fixed, tested |
-| **G10, G11, G12** | `src/chiplet_foundry/{oxide_pdk,sap_interposer,microfluidic_cooler}.py` | Claude Opus 5.6 | Astra + Neon | Implemented, 5 P1/P2 findings fixed, tested |
+| **G1, G2, G5 (P1)** | `src/litho_warp/{moire,warp,hardware}.py` | Claude Opus 5.6 | Astra + Neon | Implemented, 3 P1/P2 findings fixed, tested |
+| **G3, G8 (P1)** | `src/defect_router/{sea,_pnr,compiler}.py` | Claude Opus 5.6 | Astra + Neon | Implemented, 9 P0/P1/P2/P3 findings fixed, tested |
+| **G4, G6, G7, G9 (P1)** | `src/oxide_metrology/{tft_extract,reflectometry,lockin_ir,ald_sequencer}.py` | Astra (GPT-6.3) | Neon | Implemented, 2 P2 findings fixed, tested |
+| **G10, G11, G12 (P1)** | `src/chiplet_foundry/{oxide_pdk,sap_interposer,microfluidic_cooler}.py` | Claude Opus 5.6 | Astra + Neon | Implemented, 5 P1/P2 findings fixed, tested |
+| **P2 Litho OPC & HAL** | `src/litho_warp/{gds_io,opc,stepper_hal}.py` | Neon + Claude Opus 5.6 | Astra + Neon | Implemented, 5 Astra P1/P2 findings fixed, tested |
+| **P2 Defect CPU & GDS** | `src/defect_router/{cpu_sim,gds_export}.py` | Claude Opus 5.6 | Astra + Neon | Implemented, 1 Astra P2 finding fixed, tested |
+| **P2 Oxide Sim & SMU** | `src/oxide_metrology/{instrument_hal,ellipsometry,cmos_sim}.py` | Astra (GPT-6.3) | Neon | Implemented, 2 Neon P2 findings fixed (55× ring-osc speedup), tested |
+| **P2 Tapeout, BoW, BOMs** | `src/chiplet_foundry/{test_chip_gds,bow_channel,procurement}.py` | Claude Opus 5.6 | Astra + Neon | Implemented, 2 Astra P2 findings fixed, tested |
+| **P2 Unified CLI & Bundle** | `src/open_microfab_cli/cli.py` + `artifacts/` | Neon | Astra (GPT-6.3) | Implemented, 4 Astra P1/P2 findings fixed, verified |
 
 ## Recommended Order to Close Gaps Ourselves
 
