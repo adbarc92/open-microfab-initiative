@@ -3,7 +3,10 @@ import pytest
 
 from oxide_metrology.ald_sequencer import AldSequencer, SafetyInterlockError
 from oxide_metrology.lockin_ir import demodulate_lockin, generate_synthetic_lit_stack
-from oxide_metrology.reflectometry import fit_film_thickness, simulate_multilayer_reflectance
+from oxide_metrology.reflectometry import (
+    fit_film_thickness,
+    simulate_multilayer_reflectance,
+)
 from oxide_metrology.tft_extract import (
     extract_tft_parameters,
     extract_tlm_contact_resistance,

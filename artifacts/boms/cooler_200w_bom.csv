@@ -1,0 +1,7 @@
+subsystem,item,part_number,supplier,qty,unit_cost_usd,ext_cost_usd,notes
+Cold plate,Machined or skived pure copper microchannel cold plate,TBD,TBD (machine shop),1,150.00,150.00,"4 zones x 24 channels, 200 um wide x 1.0 mm deep, 0.5 mm base; Blueprint target cost; select part and quote before ordering"
+Manifold,MSLA resin jet/plenum manifold and Viton O-rings,TBD,Self-printed / TBD,1,40.00,40.00,No resin in the heat-conduction path; Blueprint target cost; select part and quote before ordering
+Pump,PWM centrifugal pump,TBD,TBD,1,80.00,80.00,"Needs 1,200 mL/min at 15-30 kPa loop drop; Blueprint target cost; select part and quote before ordering"
+Heat rejection,Radiator and fans,TBD,TBD,1,85.00,85.00,No aluminum anywhere in the copper loop; Blueprint target cost; select part and quote before ordering
+Coolant loop,"Tubing, 50 um inline filter and reservoir",TBD,TBD,1,55.00,55.00,Use corrosion-inhibited coolant; Blueprint target cost; select part and quote before ordering
+Thermal interface and sensing,"TIM, sensors and compliant mounts",TBD,TBD,1,65.00,65.00,30 um TIM at 5 W/m-K; include flow/temperature cutoff; Blueprint target cost; select part and quote before ordering

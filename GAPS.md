@@ -1,44 +1,48 @@
-# Open Microfab Initiative — Resource & Engineering Gap Map
+# Open Microfab Initiative — Engineering Gap Map & Closure Matrix
 
-> **Purpose:** Everything in `resources/` already exists in open repos, papers, cleanroom wikis, or specs. Everything below **does NOT yet exist as an integrated, open, verified artifact**—these are the exact high-leverage gaps we can build ourselves.
+> **Status (v0.1.0):** All 12 pre-hardware software, CAD, PDK, metrology, and control-plane gaps (**G1–G12**) have verified, cross-reviewed reference implementations under `src/`, `tests/`, and `artifacts/` (`uv run pytest -v` and `uv run open-microfab verify`). Physical lab fabrication and wet-bench qualification are tracked in [ROADMAP.md](ROADMAP.md).
 
 ---
 
-## Tier A — Highest-Leverage Software & Integration Gaps (Zero Hardware Capex to Start)
+## Tier A — Core Software & EDA Gaps (Closed in v0.1.0)
 
-| # | Missing Artifact | What Exists Today | Exact Gap to Build |
+| # | Capability | Baseline Ecosystem | Closed Implementation |
 |---|---|---|---|
-| **G1** | **Turnkey GDSII-to-DMD Computational Exposure Pipeline** | `gdstk`, `KLayout` (`TilingProcessor` + `LayoutView`), `OpenILT`/`pylitho`, `hacker-fab/stepper`, `openMLA` | No unified open CLI/library connects `GDSII -> optical distortion inverse warp -> 2×2 sub-pixel stepping -> 20–30 µm linear-dose seam feathering -> Hacker Fab / DLPC1438 exposure frames`. |
-| **G2** | **Sub-500 nm Moiré Kerf Alignment Stack for Hacker Fab V2.1** | `hacker-fab/stepper` (RF-DETR boxes, 5 µm overlay), `scikit-image` `phase_cross_correlation`, 2023–2025 Moiré papers (`OE.563038`, `OL.543600`) | No open Python module generates 8.0/8.5 µm mirrored kerf marks, takes RF-DETR coarse lock -> 2D-FFT Hanning Moiré phase regression -> camera-to-DMD distortion calibration -> closed-loop flexure move. |
-| **G3** | **Defect-Tolerant "Probe-and-Reroute" Compiler (JSON Defect Map -> Wafer-Unique Metal)** | `Yosys`, `nextpnr` (`--pre-place`, `Viaduct`, `Himbächel`), `OpenROAD` (`create_blockage`/`create_obstruction`), `KLayout` `pya` | No end-to-end open compiler reads a per-wafer JSON defect map of a 90–94%-yield testable NAND2 sea, blacklists dead sites/tracks, routes around them, and emits wafer-unique M2/Via GDSII + DMD bitmaps + adversarial defect simulator. |
-| **G4** | **Open TFT/MOSFET Automated Parameter Extraction Suite** | `PyTFT` (MOS Level 3), `PyMeasure`, `QCoDeS`, `keithley2600`, `uSMU`, `ngspice` OSDI/OpenVAF | No unified open notebook/package automates full oxide-TFT extraction ($\mu_{\text{lin}}$, $\mu_{\text{sat}}$, $V_{\text{th}}$, $SS$, $D_{it}$, hysteresis, bias-stress $\Delta V_{\text{th}}$, TLM $R_c$) directly from `uSMU` / Keithley 2400 sweeps into ngspice Verilog-A compact models. |
+| **G1** | **Turnkey GDSII-to-DMD Computational Exposure Pipeline** | `gdstk`, `KLayout`, `OpenILT`, `hacker-fab/stepper`, `openMLA` | `src/litho_warp/{gds_io,warp,opc,stepper_hal}.py` — pure-Python binary GDSII I/O (<2 nm round-trip), inverse distortion warp, 2×2 sub-pixel stepping, linear seam feathering, partially coherent Abbe OPC, and `0.54 µm/px` exposure job manifest |
+| **G2** | **Sub-500 nm Moiré Kerf Alignment Stack for Hacker Fab V2.1** | `hacker-fab/stepper`, `scikit-image`, 2023–2025 Moiré papers | `src/litho_warp/{moire,stepper_hal}.py` — mirrored 8.0/8.5 µm kerf mark generator/validator, 2D-FFT Hanning heterodyne phase regression (<20 nm error), closed-loop flexure convergence |
+| **G3** | **Defect-Tolerant "Probe-and-Reroute" Compiler** | `Yosys`, `nextpnr`, `OpenROAD`, `KLayout` | `src/defect_router/{sea,_pnr,compiler,cpu_sim,gds_export}.py` — 94%-yield `DefectSea`, BIST, PathFinder 2-layer M2/M3/double-via router, independent geometry DRC/LVS verifier, 36-gate NAND2 4-bit adder simulator, `nextpnr`/`OpenROAD`/GDSII exporters |
+| **G4** | **Open Oxide-TFT Parameter Extraction & SMU HAL** | `PyTFT`, `PyMeasure`, `QCoDeS`, `uSMU`, `ngspice` | `src/oxide_metrology/{tft_extract,instrument_hal,cmos_sim}.py` — automated $\mu_{\text{lin}}$, $\mu_{\text{sat}}$, $V_{\text{th}}$, $SS$, $D_{it}$, TLM $R_c$ extraction, `ngspice` export, fail-closed Keithley 2400/`uSMU` compliance HAL, IGZO/TeSe inverter & 11-stage ring oscillator ODE solver |
 
 ---
 
-## Tier B — Missing Open Hardware & Metrology Builds
+## Tier B — Open Hardware & Metrology Reference Designs (Pre-Hardware Ready; Lab Bring-Up Open)
 
-| # | Missing Artifact | What Exists Today | Exact Gap to Build |
+| # | Capability | Baseline Ecosystem | Closed Reference Implementation & Next Physical Step |
 |---|---|---|---|
-| **G5** | **Complete $895 Hacker Fab Sub-500 nm Hardware Upgrade Kit** | `OpenFlexure` Block Stage, Liao *HardwareX* nanopositioner, Hwu DVD/OPU astigmatic sensor papers, `piezo-stage-pid-board` | No integrated CAD/PCB/firmware upgrade kit adding compound XY flexure (±15 µm), OPU photodiode Z-focus loop, single aluminum reference plate, and coaxial red alignment illumination to Hacker Fab V2.1. |
-| **G6** | **Low-Cost Thin-Film Thickness Tool (10 nm–5 µm)** | `tmm` (Byrnes), `refellips`, `pyElli`, `python-seabreeze`, `OpenAFM`, `OpenFlexure` | No reproducible open-hardware BOM + Python GUI combining a USB spectrometer + reflection probe (`python-seabreeze` + `tmm`) for 30 nm–5 µm films AND a DIY rotating-analyzer null ellipsometer or white-light interferometer for 10–50 nm anodic $\text{Al}_2\text{O}_3$/IGZO films. |
-| **G7** | **Low-Cost Uncooled-IR Lock-In Thermography (LIT) + Darkfield AOI Station** | `GetThermal`, `ScopeFoundry`, `OpenFlexure`, `OpenCV`, `DeepPCB` | No open software/hardware package synchronizing pulsed electrical excitation with a Lepton/USB thermal camera for lock-in pinhole/short detection, paired with oblique blue-LED darkfield wafer inspection. |
-| **G8** | **Open 32-Pad DIY Wafer Probe Card + Flying Micro-Prober** | `GainSec/AutoProber` (PCB level), `OS4PP` (4-point sheet resistance), `SiEPICLab` | No low-cost open probe-card + multiplexed FPGA BIST harness tailored to 100–200 µm test pads on DIY glass/silicon coupons. |
-| **G9** | **Finished Open-Source Desktop ALD (Non-Pyrophoric `BDMADA-Al`)** | `Lubitz` (<$10k JCE), `Mpofu` thesis, `BergsmanGroup` LabVIEW, `Swarup 2025` (`BDMADA-Al`), Hacker Fab DIY ALD WIP | Hacker Fab's DIY ALD build guide is unpublished, and no open-hardware reactor pairs a safe non-pyrophoric `BDMADA-Al` sealed bubbler with open Python/RP2350 valve sequencing. |
+| **G5** | **\$895 Hacker Fab Sub-500 nm Hardware Upgrade Kit** | `OpenFlexure`, Liao *HardwareX*, Hwu DVD/OPU papers | `src/litho_warp/hardware.py` + `artifacts/xy_flexure_mount.scad` + `artifacts/boms/pillar1_sub500nm_upgrade_bom.csv` — OPU astigmatic focus PID, 10k-site overlay Monte Carlo (`450.6 nm` p99.73), parametric 7075-T6 flexure CAD. *Next: CNC machining & 10k-site physical qualification.* |
+| **G6** | **Low-Cost Thin-Film Thickness Metrology (3 nm–5 µm)** | `tmm`, `pyElli`, `python-seabreeze` | `src/oxide_metrology/{reflectometry,ellipsometry}.py` — normal-incidence 2×2 Abeles transfer-matrix fitter + oblique-incidence Fresnel ellipsometry recovering `19.5 nm` anodic $\text{Al}_2\text{O}_3$ to `<0.5 nm`. *Next: USB spectrometer & rotating-analyzer bench capture.* |
+| **G7** | **Uncooled-IR Lock-In Thermography (LIT)** | `GetThermal`, `ScopeFoundry`, `OpenCV` | `src/oxide_metrology/lockin_ir.py` — quadrature I/Q lock-in demodulation locating sub-noise pinholes/shorts. *Next: Lepton/USB thermal camera sync harness.* |
+| **G8** | **32-Pad Multiplexed Wafer BIST Harness** | `GainSec/AutoProber`, `OS4PP`, `SiEPICLab` | `src/defect_router/sea.py` — switch-level 32-pad multiplexed BIST protocol & yield model. *Next: KiCad 32-pad flying probe card PCB.* |
+| **G9** | **Non-Pyrophoric `BDMADA-Al` Desktop ALD Controller** | `Lubitz`, `Mpofu`, `Swarup 2025` (`BDMADA-Al`) | `src/oxide_metrology/ald_sequencer.py` — fail-closed valve state machine enforcing purge separation and thermal/pressure envelopes. *Next: RP2350 hardware relay interlock PCB.* |
 
 ---
 
-## Tier C — Missing Open Process Flows & Ecosystem Standards
+## Tier C — Open Process Flows & Chiplet Ecosystem (Pre-Hardware Ready; Lab Bring-Up Open)
 
-| # | Missing Artifact | What Exists Today | Exact Gap to Build |
+| # | Capability | Baseline Ecosystem | Closed Reference Implementation & Next Physical Step |
 |---|---|---|---|
-| **G10** | **First Unified HF-Free / Silane-Free / TMA-Free <250 °C Complementary Oxide CMOS PDK** | Individual papers for citric-acid anodic $\text{Al}_2\text{O}_3$, sputtered IGZO, co-sputtered $\text{Te}_{0.8}\text{Se}_{0.2}$ / $\text{Se:TeO}_x$, backside UV self-alignment, `SJTU`/`UCSD` IGZO PDKs | Zero papers or repos combine all four into one tested mask-by-mask traveler (solving the sacrificial anodization bus, masked gate pads, TMAH-free/Al-safe `AZ Developer 1:1`, IGZO-before-Te thermal order, Ti/Au vs. Pd/Au contacts, and TeSe UV transmission) with an open KLayout/OpenROAD PDK. |
-| **G11** | **Open Small-Quantity Known-Good-Die (KGD) Chiplet Co-op Standard** | `OCP ODSA BoW 2.0`, `ChipFoundry` SKY130, `IHP SG13G2`, `EPC` eGaN, catalog WLCSPs | No open standardized 130–180 µm pad-ring ("BoW-lite") + co-op wafer-bumping/dicing procurement pool giving individuals qty 1–50 bare logic/SRAM chiplets. |
-| **G12** | **Open Sub-$500 Multi-Die Microfluidic Cold Plate Reference Design** | `thermal-mcp-server`, Illinois GRCop-42 / Fabric8Labs papers, Holo PureForm | No open CAD (STEP/FreeCAD) + CNC/MSLA manifold + Viton seal + pump curve + thermal test benchmark for a 4-die 200 W hybrid copper/resin liquid cooler. |
+| **G10** | **Unified HF-Free / TMA-Free <250 °C Oxide CMOS PDK** | Individual papers for anodic $\text{Al}_2\text{O}_3$, IGZO, $\text{Te}_{0.8}\text{Se}_{0.2}$ | `src/chiplet_foundry/{oxide_pdk,test_chip_gds}.py` + `artifacts/gen1_oxide_cmos_coupon.gds` — chemical/thermal DRC + 8-mask binary GDSII coupon (anodization bus, 4 Moiré stations, MIMs, TLM, n/pFETs, INV, NAND2, 11-stage ring osc). *Next: first physical exposure & wet-bench bring-up.* |
+| **G11** | **Small-Quantity KGD Chiplet & BoW-Lite Interposer** | OCP ODSA BoW 2.0, SKY130, IHP SG13G2, WLCSPs | `src/chiplet_foundry/{sap_interposer,bow_channel,procurement}.py` — Faraday SAP Cu plating, Hammerstad 50 Ω SI, 38-IO BoW-lite padring, causal RLGC eye & CRC-16 ARQ simulator, co-op BOM. *Next: KGD co-op pooling & SAP test coupon.* |
+| **G12** | **Sub-\$500 200 W Multi-Die Microfluidic Cold Plate** | `thermal-mcp-server`, copper/MSLA literature | `src/chiplet_foundry/microfluidic_cooler.py` + `artifacts/microfluidic_coldplate_200w.scad` + `artifacts/boms/cooler_200w_bom.csv` — Shah-London laminar solver (`Re = 345.9`, `ΔP = 3.58 kPa`, `R_sys = 0.0806 K/W` ideal) + parametric OpenSCAD. *Next: CNC copper base + MSLA manifold thermal benchmark.* |
 
 ---
 
-## Recommended Order to Close Gaps Ourselves
+## Verification & Implementation Matrix
 
-1. **Immediate (Code Only — Starts Today):** Build **G1 + G2** (Moiré kerf generator + 2D-FFT sub-pixel phase estimator + inverse DMD warp simulator targeting `hacker-fab/stepper`) AND/OR **G3** (adversarial 94%-yield NAND2 sea defect-map simulator + `nextpnr`/KLayout adaptive rerouter).
-2. **Next (CAD + Hardware Reference):** Publish **G12** (open CAD/CFD $475 200 W cold plate) and **G4** (open TFT I–V/C–V extraction + `ngspice` OSDI model pipeline).
-3. **Lab Validation (Tier 2 / Co-op):** Execute **G10** (first open anodic-$\text{Al}_2\text{O}_3$/IGZO/$\text{Te}_{0.8}\text{Se}_{0.2}$ CMOS inverter) and **G5** (10,000-site sub-500 nm developed overlay qualification).
+| Subsystem | Modules | Verification |
+|---|---|---|
+| **Computational Lithography & OPC** | `src/litho_warp/{gds_io,moire,warp,opc,stepper_hal,hardware}.py` | `tests/test_litho_warp.py`, `tests/test_p2_litho_opc.py`, `tests/test_p2_review_regressions.py` |
+| **Defect-Tolerant EDA & 4-Bit ALU** | `src/defect_router/{sea,_pnr,compiler,cpu_sim,gds_export}.py` | `tests/test_defect_router.py`, `tests/test_p2_defect_cpu.py`, `tests/test_cross_integration.py` |
+| **Oxide Metrology, SMU & CMOS Sim** | `src/oxide_metrology/{tft_extract,instrument_hal,reflectometry,ellipsometry,cmos_sim,lockin_ir,ald_sequencer}.py` | `tests/test_oxide_metrology.py`, `tests/test_p2_oxide_sim.py`, `tests/test_p2_review_regressions.py` |
+| **Chiplet PDK, Coupon, BoW & BOMs** | `src/chiplet_foundry/{oxide_pdk,test_chip_gds,sap_interposer,bow_channel,microfluidic_cooler,procurement}.py` | `tests/test_chiplet_foundry.py`, `tests/test_p2_chiplet_tapeout.py`, `tests/test_cross_integration.py` |
+| **Unified Pre-Hardware CLI & Bundle** | `src/open_microfab_cli/cli.py` + `artifacts/` | `tests/test_p2_cli_bundle.py`, `uv run open-microfab verify` |

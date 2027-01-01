@@ -1,0 +1,8 @@
+# Enforce LF line endings for cross-platform deterministic artifacts and code
+* text=auto eol=lf
+
+# Binary GDSII streams and media must never undergo line-ending conversion
+*.gds binary
+*.png binary
+*.jpg binary
+*.pdf binary

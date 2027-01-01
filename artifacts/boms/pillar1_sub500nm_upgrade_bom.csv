@@ -1,0 +1,8 @@
+subsystem,item,part_number,supplier,qty,unit_cost_usd,ext_cost_usd,notes
+XY fine stage,"Monolithic compound flexure with 2 preloaded fine actuators, +/-15 um travel",TBD,Self-built (OpenFlexure-class),1,175.00,175.00,Blueprint target cost; select part and quote before ordering
+Z focus loop,Flexure objective mount with recovered DVD/BD-ROM astigmatic OPU sensor,TBD,Self-built / salvage,1,65.00,65.00,Close the Z loop optically; Blueprint target cost; select part and quote before ordering
+Rigid reference,"Aluminum optical reference plate, steel supports and elastomer isolation feet",TBD,TBD,1,120.00,120.00,Replaces the PLA column; Blueprint target cost; select part and quote before ordering
+Coaxial alignment,"Non-exposing red LED, dichroic, filters and polarization control",TBD,TBD,1,85.00,85.00,Blueprint target cost; select part and quote before ordering
+Calibration artifact,Chrome-on-glass coordinate grid and reference gratings,TBD,TBD,1,150.00,150.00,Blueprint target cost; select part and quote before ordering
+Higher-NA objective,Used 0.45 NA objective transmitting 405-410 nm,TBD,TBD (surplus),1,180.00,180.00,Qualify overlay at 0.25 NA first; Blueprint target cost; select part and quote before ordering
+Electronics and enclosure,"Temperature sensors, draft shield, low-noise drivers, photodiode amp and ADC",TBD,TBD,1,120.00,120.00,Blueprint target cost; select part and quote before ordering

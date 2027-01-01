@@ -3,12 +3,52 @@ name = "open-microfab"
 version = "0.1.0"
 description = "Open-source computational lithography, defect-tolerant probe-and-reroute EDA, oxide-TFT metrology, and chiplet-first personal foundry tools."
 readme = "README.md"
+license = { text = "Apache-2.0 (code); CERN-OHL-P-2.0 (hardware/CAD/GDS); CC-BY-4.0 (docs)" }
 requires-python = ">=3.11"
+authors = [
+    { name = "Alex Barclay", email = "alex@openbarclay.com" },
+]
+keywords = [
+    "microfabrication",
+    "open-hardware",
+    "computational-lithography",
+    "moire-alignment",
+    "opc",
+    "gdsii",
+    "defect-tolerant-eda",
+    "oxide-tft",
+    "igzo",
+    "chiplets",
+    "microfluidic-cooling",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Manufacturing",
+    "License :: OSI Approved :: Apache Software License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Electronic Design Automation (EDA)",
+    "Topic :: Scientific/Engineering :: Physics",
+]
 dependencies = [
     "numpy>=2.0.0",
     "scipy>=1.14.0",
     "networkx>=3.3",
 ]
+
+[project.urls]
+Homepage = "https://github.com/OpenBarclay/open-microfab-initiative"
+Repository = "https://github.com/OpenBarclay/open-microfab-initiative"
+Issues = "https://github.com/OpenBarclay/open-microfab-initiative/issues"
+Documentation = "https://github.com/OpenBarclay/open-microfab-initiative#readme"
+Changelog = "https://github.com/OpenBarclay/open-microfab-initiative/blob/main/CHANGELOG.md"
+
+[project.scripts]
+open-microfab = "open_microfab_cli.cli:main"
 
 [dependency-groups]
 dev = [
@@ -26,7 +66,16 @@ packages = [
     "src/defect_router",
     "src/oxide_metrology",
     "src/chiplet_foundry",
+    "src/open_microfab_cli",
 ]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

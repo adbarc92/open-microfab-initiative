@@ -1,0 +1,111 @@
+{
+  "schema": "open-microfab/pre-hardware-readiness/v1",
+  "output_dir": "artifacts",
+  "artifacts": {
+    "gen1_coupon_gds": "artifacts/gen1_oxide_cmos_coupon.gds",
+    "adder4_routed_gds": "artifacts/adder4_adaptive_routed.gds",
+    "adder4_routed_svg": "artifacts/adder4_adaptive_routed.svg",
+    "nextpnr_blackout_py": "artifacts/nextpnr_blackout.py",
+    "openroad_blockages_tcl": "artifacts/openroad_blockages.tcl",
+    "stepper_exposure_job_json": "artifacts/stepper_exposure_job.json",
+    "igzo_spice_cir": "artifacts/igzo_gen1.cir",
+    "tese_spice_cir": "artifacts/tese_gen1.cir",
+    "xy_flexure_scad": "artifacts/xy_flexure_mount.scad",
+    "coldplate_200w_scad": "artifacts/microfluidic_coldplate_200w.scad",
+    "boms": [
+      "artifacts/boms/cooler_200w_bom.csv",
+      "artifacts/boms/coop_foundry_one_bom.csv",
+      "artifacts/boms/pillar1_sub500nm_upgrade_bom.csv",
+      "artifacts/boms/tier1_desk_bom.csv",
+      "artifacts/boms/tier2_complete_surplus_bom.csv",
+      "artifacts/boms/tier2_lean_shared_bom.csv"
+    ]
+  },
+  "lithography": {
+    "overlay_p9973_nm": 450.58,
+    "overlay_pass_500nm": true,
+    "stepper_pixel_um": 0.54,
+    "job_pixel_um": 0.54,
+    "stepper_exposed_tiles": 2,
+    "stepper_closed_loop_err_nm": [
+      5.6,
+      4.22
+    ],
+    "opc_mse_before": 0.006822,
+    "opc_mse_after": 0.000785,
+    "opc_mse_reduction_pct": 88.5,
+    "stepper_tiles": 2,
+    "stepper_non_empty_frames": 2
+  },
+  "defect_tolerant_cpu": {
+    "gates": 36,
+    "usable_sites": 115,
+    "drc_lvs_ok": true,
+    "vectors_verified": 7,
+    "adder4_gds_layers": [
+      1,
+      2,
+      10,
+      11,
+      12,
+      20
+    ],
+    "gds_polygons": {
+      "usable_sites": 115,
+      "dead_sites": 81,
+      "m2": 268,
+      "m3": 226,
+      "vias": 308
+    }
+  },
+  "oxide_cmos": {
+    "traveler_drc_ok": true,
+    "anodic_al2o3_nm": 19.5,
+    "anodic_cox_uf_cm2": 0.386,
+    "ellipsometry_fit_nm": 19.498,
+    "ellipsometry_err_nm": 0.002,
+    "inverter_peak_gain": 28098.72,
+    "inverter_vm_v": 1.539,
+    "inverter_nm_low_v": 1.122,
+    "inverter_nm_high_v": 1.019,
+    "inverter_static_power_nw": 1.152,
+    "ring_osc_11stage_oscillating": true,
+    "ring_osc_11stage_khz": 909.13,
+    "ring_osc_stage_delay_ns": 50.0,
+    "gen1_coupon_polygon_count": 1293,
+    "gen1_coupon_layers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      99
+    ]
+  },
+  "chiplet_packaging": {
+    "bow_2gbps_flipchip_eye_mv": 743.87,
+    "bow_2gbps_flipchip_eye_ui": 0.998,
+    "bow_4gbps_wirebond_eye_mv": 510.27,
+    "crc16_check_ok": true,
+    "arq_uncorrected_errors": 0,
+    "arq_goodput_efficiency": 0.9131,
+    "cooler_200w_r_system_ideal_k_w": 0.0806,
+    "cooler_200w_r_system_practical_high_k_w": 0.1773,
+    "cooler_200w_die_rise_ideal_c": 16.12,
+    "cooler_200w_reynolds": 345.9,
+    "cooler_200w_core_dp_kpa": 3.583
+  },
+  "procurement_totals_usd": {
+    "cooler_200w_bom.csv": 475.0,
+    "coop_foundry_one_bom.csv": 60000.0,
+    "pillar1_sub500nm_upgrade_bom.csv": 895.0,
+    "tier1_desk_bom.csv": 2598.0,
+    "tier2_complete_surplus_bom.csv": 35000.0,
+    "tier2_lean_shared_bom.csv": 25000.0
+  },
+  "signoff_passed": true,
+  "signoff_failures": []
+}

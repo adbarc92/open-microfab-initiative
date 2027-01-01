@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+title: "Open Microfab Initiative: Decentralized Chip Fabrication, Computational Lithography, Defect-Tolerant EDA, and Chiplet Integration Stack"
+message: "If you use this software, hardware CAD, GDSII test coupons, or blueprints in research or lab builds, please cite this repository."
+type: software
+authors:
+  - family-names: "Barclay"
+    given-names: "Alex"
+    affiliation: "OpenBarclay"
+repository-code: "https://github.com/OpenBarclay/open-microfab-initiative"
+url: "https://github.com/OpenBarclay/open-microfab-initiative"
+license:
+  - Apache-2.0
+  - CERN-OHL-P-2.0
+  - CC-BY-4.0
+version: "0.1.0"
+date-released: "2027-01-01"
+keywords:
+  - microfabrication
+  - open-hardware
+  - computational-lithography
+  - moire-alignment
+  - defect-tolerant-eda
+  - oxide-tft
+  - igzo
+  - chiplets
+  - gdsii
+  - microfluidic-cooling

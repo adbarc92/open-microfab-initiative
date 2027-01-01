@@ -1,0 +1,14 @@
+subsystem,item,part_number,supplier,qty,unit_cost_usd,ext_cost_usd,notes
+Open-toolchain FPGA,Radiona ULX3S ECP5 LFE5U-85F board,CS-ULX3S-03,Mouser,1,253.00,253.00,"Alternative: ICEBREAKER-V1_1 at $80 (Tier 1 total $2,425)"
+Oscilloscope,Rigol 4-channel 12-bit 70 MHz oscilloscope,DHO804,Rigol NA / TEquipment,1,459.00,459.00,Alternative: Siglent SDS804X HD at about EUR 409 ex VAT
+Logic / protocol analyzer,1BitSquared Glasgow iCE40HX8K,GLASGOW-C3,Mouser,1,179.00,179.00,Alternative: Saleae Logic 8 at $499
+Soldering,PINE64 soldering iron,Pinecil V2,Amazon / PINE64,1,40.00,40.00,Keep soldering outside any lithography or clean zone
+3D printing,Bambu Lab desktop 3D printer,A1 mini,Bambu US,1,219.00,219.00,"Fixtures, ducts and holders; keep outside any lithography or clean zone"
+130 nm CMOS silicon,Tiny Tapeout SKY130: 1 digital tile + devkit + shipping,SKY130 1-tile + devkit,Tiny Tapeout / ChipFoundry,1,420.00,420.00,"EUR 70 tile + EUR 300 devkit + EUR 15 shipping; USD is approximate, recheck exchange rate"
+TFT substrates,"Pre-patterned ITO OFET substrates, 50 um channel (100 pcs)",S161-20,Ossila,1,158.00,158.00,Priced as one 100-substrate lot
+Microscopy,Trinocular boom stereo microscope,SM-4T class,AmScope or equivalent,1,300.00,300.00,Blueprint engineering allowance; select part and quote before ordering
+Rework and power,Hot-air rework station,TBD,TBD,1,120.00,120.00,Blueprint engineering allowance; select part and quote before ordering
+Rework and power,Current-limited dual bench PSU,TBD,TBD,1,160.00,160.00,Blueprint engineering allowance; select part and quote before ordering
+Bench safety,Solder fume extractor,TBD,TBD,1,120.00,120.00,Blueprint engineering allowance; select part and quote before ordering
+Bench accessories,Probes and leads,TBD,TBD,1,100.00,100.00,Blueprint engineering allowance; select part and quote before ordering
+Bench accessories,ESD mat and consumables,TBD,TBD,1,70.00,70.00,Blueprint engineering allowance; select part and quote before ordering
