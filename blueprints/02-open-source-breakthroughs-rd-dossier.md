@@ -68,7 +68,7 @@ Retain the existing DMD, Basler camera, delta stage, LED, and RP2350; bolt on an
 
 ## Pillar 2: Defect-Tolerant "Probe-and-Reroute" Adaptive Final-Metal Compiler
 
-### 2.1 Why Coarse Redundancy Fails & Fine-Grained NAND2 Sea Wins (Astra Yield Proof)
+### 2.1 Why Coarse Redundancy Fails & Fine-Grained NAND2 Sea Wins (Exact Yield Proof)
 At CMU Hacker Fab's **94% individual transistor yield** ($p = 0.94$), survival of a block with $d$ essential transistors is $q = p^d$:
 * **Bare NAND2 ($d=4$):** $78.07\%$ | **Testable NAND2 ($d=8$):** $60.96\%$
 * **16-NAND tile + access ($d=68$):** **$1.488\%$**

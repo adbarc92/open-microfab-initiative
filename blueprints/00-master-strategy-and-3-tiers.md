@@ -5,7 +5,7 @@
 
 ---
 
-## 1. The 2024–2026 Cutting Edge (Grok 4.7 Empirical Audit)
+## 1. The 2024–2026 Cutting Edge (Empirical Frontier Audit)
 
 Separating measured lab/foundry devices from hype slides:
 
@@ -44,7 +44,7 @@ Separating measured lab/foundry devices from hype slides:
 
 ---
 
-## 2. Physics Cliffs vs. Capex Inertia (Astra First-Principles Analysis)
+## 2. Physics Cliffs vs. Capex Inertia (First-Principles Analysis)
 
 ### Five Pathways Scored for Decentralized Manufacturing (Next 10 Years)
 
