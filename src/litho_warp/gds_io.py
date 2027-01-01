@@ -107,8 +107,8 @@ def write_gds(
                 pts.append(pts[0])
             coords = []
             for x, y in pts:
-                coords.append(int(round(x * scale_to_db)))
-                coords.append(int(round(y * scale_to_db)))
+                coords.append(round(x * scale_to_db))
+                coords.append(round(y * scale_to_db))
             chunks.append(_record(_BOUNDARY))
             chunks.append(_record(_LAYER, struct.pack(">h", layer)))
             chunks.append(_record(_DATATYPE, struct.pack(">h", datatype)))
